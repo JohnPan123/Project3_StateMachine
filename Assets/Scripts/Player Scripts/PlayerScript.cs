@@ -122,12 +122,12 @@ public class PlayerScript : StageEntityScript
                                     private Vector2 velocityForDashing = new Vector2();
                                     private const float dashSpeedPeak = 20f;
                                     private const float consideredLeftGroundForRaycaseCheck = 0.96f;
-                                    private const float rayCastDistance = 1.3f;
-                                    private float distanceFromGround;
                                     private float sprintSpeedForDashing = 5f;
                                     private float currentDashSpeed;
                                     private float direction;
                                     private bool notOnGroundBecauseOfDash = false;
+                                    public float DashBarPercentToFill => (dashTimeTracker / timeBetweenDashes);
+
     private void ExecuteDash()
     {
         if (dashing)
@@ -138,16 +138,7 @@ public class PlayerScript : StageEntityScript
                 currentDashSpeed = Mathf.Lerp(currentDashSpeed, sprintSpeedForDashing , 0.3f);
 
             velocityForDashing.x = currentDashSpeed;
-
-            distanceFromGround = Physics2D.Raycast(transform.position, Vector2.down, rayCastDistance, landingLayersMask).distance;
-
-            if (distanceFromGround >= consideredLeftGroundForRaycaseCheck)
-            {
-                velocityForDashing.y = 0f;
-                notOnGroundBecauseOfDash = true;
-            }
-            else
-                velocityForDashing.y = playerRB.linearVelocityY;
+            velocityForDashing.y = 0;
 
             playerRB.linearVelocity = velocityForDashing;
 
@@ -155,7 +146,6 @@ public class PlayerScript : StageEntityScript
                 dashing = false;
         }
     }
-    public float DashBarPercentToFill => (dashTimeTracker / timeBetweenDashes);
 
 
                                     private bool jumping = false;
@@ -180,6 +170,7 @@ public class PlayerScript : StageEntityScript
         }
     }
 
+
                                     private Vector2 velocityForJumping = new Vector2(0f , 0f);
                                     private const float allowedAdditionalRiseTime = 0.25f;
                                     private const float jumpIncr = .35f;
@@ -191,6 +182,7 @@ public class PlayerScript : StageEntityScript
             if (!jumpVelocityUpdated)
                 jumpVelocityUpdated = true;
 
+
             if ((trackedRiseTime < allowedAdditionalRiseTime) && (jumpInput.ReadValue<float>() == 1))
                 trackedRiseTime += Time.deltaTime;
 
@@ -199,6 +191,7 @@ public class PlayerScript : StageEntityScript
 
             else
                 currentJumpVal -= jumpIncr;
+
 
             if (stillJump)
                 velocityForJumping.x = 0f;
@@ -219,6 +212,7 @@ public class PlayerScript : StageEntityScript
         staggerMovement.y = playerRB.linearVelocityY;
         playerRB.linearVelocity = staggerMovement;
     }
+
 
                                     private bool solidHitLanded = false;
                                     private bool sameDirection = false;
@@ -293,19 +287,11 @@ public class PlayerScript : StageEntityScript
     }
 
 
-                                    [SerializeField] private float gravityMulitplier = 7f;
-                                    private const float drawDistance = 0.79f;
-                                    private Vector3 playerWidthOffset = new Vector3(0.23f , 0f , 0f);
+                                    [SerializeField] private float gravityMulitplier = 5f;
                                     private Vector2 velocityDueToGravity = new Vector2(0 , -9.81f  * (1f / 50f));
-                                    private Vector2 onGroundVelocityDueToGravity = new Vector2(0 , 0);
     private void ExecuteGravity()
     {
-        //Debug.DrawRay(transform.position + playerWidthOffset, Vector2.down * drawDistance , Color.red);
-        if ((Physics2D.Raycast(transform.position + playerWidthOffset , Vector2.down, drawDistance , landingLayersMask).collider != null) || 
-            (Physics2D.Raycast(transform.position - playerWidthOffset , Vector2.down, drawDistance , landingLayersMask).collider != null))
-            playerRB.linearVelocity += onGroundVelocityDueToGravity;
-        else
-            playerRB.linearVelocity += (velocityDueToGravity * gravityMulitplier);
+        playerRB.linearVelocity += (velocityDueToGravity * gravityMulitplier);
     }
     //--------------------------------------------------| MOVEMENT FUNCTIONS
     //--------------------------------------------------| ATTACKING FUNCTIONS
@@ -402,7 +388,7 @@ public class PlayerScript : StageEntityScript
         ChangeScene.ChangeSceneFunction("Game End Scene");
     }
 
-    public float GetPlayerHealth => health;
+                                        public float GetPlayerHealth => health;
     //--------------------------------------------------| PLAYER HEALTH FUNCTIONS
     //--------------------------------------------------| STATE SETTING FUNCTIONS
     private void SetState()
@@ -486,7 +472,7 @@ public class PlayerScript : StageEntityScript
         DirectionSetting();
     }
 
-    private Vector2 attackHitBoxDirectioning = new Vector2(0 , 0);
+                                private Vector2 attackHitBoxDirectioning = new Vector2(0 , 0);
     private void DirectionSetting()
     {
         if ((Mathf.Abs(playerRB.linearVelocityX) <= playerZeroSpeed) || 
