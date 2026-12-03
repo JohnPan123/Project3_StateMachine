@@ -1026,7 +1026,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraScript
   player: {fileID: 1958985504}
   nextPosition: {x: -3.88, y: 0.17, z: -10}
-  playerYCameraOffset: 0
 --- !u!1 &547128647
 GameObject:
   m_ObjectHideFlags: 0
