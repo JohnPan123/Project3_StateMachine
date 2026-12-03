@@ -6,10 +6,10 @@ public class CameraScript : MonoBehaviour
     [SerializeField] private Vector3 nextPosition = new Vector2();
 
                                     private const float playerXCameraOffset = -7.78f / 2;
-                                    private const float playerYCameraOffset = 1f;
+                                    private const float playerYCameraOffset = 2f;
                                     private const float leftBoundCameraMeasure = -7.87f;
                                     private const float rightBoundCameraMeasure = 47f;
-                                    private const float bottomBoundCameraMeasure = 1.15f;
+                                    private const float bottomBoundCameraMeasure = playerYCameraOffset +  0.15f;
                                     private const float topBoundCameraMeasure = 4.3f;
 
                                     private float playerXPosition;

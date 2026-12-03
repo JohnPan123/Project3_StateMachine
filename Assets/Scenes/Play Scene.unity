@@ -1622,6 +1622,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: First Wall Platform
       objectReference: {fileID: 0}
+    - target: {fileID: 4451549672291521898, guid: 61394fbf7cfa92549a855fbf3ba5f5a7, type: 3}
+      propertyPath: m_SortingOrder
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 6516827189860091353, guid: 61394fbf7cfa92549a855fbf3ba5f5a7, type: 3}
       propertyPath: player
       value: 
@@ -1728,6 +1732,10 @@ PrefabInstance:
     - target: {fileID: 3682141837280598332, guid: 61394fbf7cfa92549a855fbf3ba5f5a7, type: 3}
       propertyPath: m_Name
       value: Third Wall Platform
+      objectReference: {fileID: 0}
+    - target: {fileID: 4451549672291521898, guid: 61394fbf7cfa92549a855fbf3ba5f5a7, type: 3}
+      propertyPath: m_SortingOrder
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6516827189860091353, guid: 61394fbf7cfa92549a855fbf3ba5f5a7, type: 3}
       propertyPath: player
@@ -3108,6 +3116,10 @@ PrefabInstance:
     - target: {fileID: 3682141837280598332, guid: 61394fbf7cfa92549a855fbf3ba5f5a7, type: 3}
       propertyPath: m_Layer
       value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4451549672291521898, guid: 61394fbf7cfa92549a855fbf3ba5f5a7, type: 3}
+      propertyPath: m_SortingOrder
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6516827189860091353, guid: 61394fbf7cfa92549a855fbf3ba5f5a7, type: 3}
       propertyPath: player
