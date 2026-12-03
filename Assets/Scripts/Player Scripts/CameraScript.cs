@@ -16,15 +16,18 @@ public class CameraScript : MonoBehaviour
                                     private float playerYPosition;
     void Update()
     {
-        playerXPosition = player.transform.position.x;
-        playerYPosition = player.transform.position.y;
+        if (player.GetComponent<PlayerScript>().enabled)
+        {
+            playerXPosition = player.transform.position.x;
+            playerYPosition = player.transform.position.y;
 
-        if ((playerXPosition >= leftBoundCameraMeasure) && (playerXPosition <= rightBoundCameraMeasure))
-            nextPosition.x = (playerXPosition - playerXCameraOffset);
+            if ((playerXPosition >= leftBoundCameraMeasure) && (playerXPosition <= rightBoundCameraMeasure))
+                nextPosition.x = (playerXPosition - playerXCameraOffset);
 
-        if ((playerYPosition >= bottomBoundCameraMeasure) && (playerYPosition <= topBoundCameraMeasure))
-            nextPosition.y = (playerYPosition - playerYCameraOffset);
+            if ((playerYPosition >= bottomBoundCameraMeasure) && (playerYPosition <= topBoundCameraMeasure))
+                nextPosition.y = (playerYPosition - playerYCameraOffset);
 
-        transform.position = nextPosition;
+            transform.position = nextPosition;
+        }
     }
 }
