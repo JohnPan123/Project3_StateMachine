@@ -14,8 +14,8 @@ TagManager:
   - UI
   - Ground
   - Platform
-  - Island
-  - IslandUnderPart
+  - Wall
+  - 
   - Enemy
   - EnemyHitBox
   - PlayerAttackHitBox
