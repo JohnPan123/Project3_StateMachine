@@ -1,8 +1,7 @@
 using UnityEngine;
 
-public class LakeEndScript : StageObjectScript
+public class LakeEndScript : StageEndScript
 {
-    [SerializeField] private PlayerScript playerScript;
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.name == PlayerScript.ObjectName)

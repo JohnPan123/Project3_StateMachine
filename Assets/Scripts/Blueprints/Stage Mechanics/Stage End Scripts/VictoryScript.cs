@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class StageEndScript : MonoBehaviour
+public class VictoryScript : StageEndScript
 {
     private void OnTriggerEnter2D(Collider2D collision)
     {
