@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class LakeEndScript : StageEndScript
+public class LakeEndScript : StageMechanicsScript
 {
     private void OnTriggerEnter2D(Collider2D collision)
     {
