@@ -2,5 +2,6 @@ using UnityEngine;
 
 public class PlatformScript : StagePathScript
 {
-    void Update() { LandingActivation(); }
+    [SerializeField] protected BoxCollider2D platformBox;
+    void Update() { LandingActivation(platformBox); }
 }
