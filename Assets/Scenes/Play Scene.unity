@@ -1661,7 +1661,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -1624614993941761205, guid: 125f29be8a3345a4d8851b3ac0f29460, type: 3}
       propertyPath: m_SortingOrder
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 1290391456985142072, guid: 125f29be8a3345a4d8851b3ac0f29460, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3264,7 +3264,7 @@ Transform:
   m_GameObject: {fileID: 1157005407}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -14.59745, y: -4.20763, z: 0}
+  m_LocalPosition: {x: -14.59745, y: -5.91, z: 0}
   m_LocalScale: {x: 13.7792, y: 0.3847, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3300,7 +3300,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -3626,9 +3626,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingLayerID: 481536175
+  m_SortingLayer: 1
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 6049605792901559095, guid: 1789e9b5762d4da48bf113f652a531c3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -5503,7 +5503,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -6371,7 +6371,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1029827884789818732, guid: 20d3accbd32de20468927d2bd9c7b620, type: 3}
       propertyPath: m_SortingOrder
-      value: 2
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 2501965713422877846, guid: 20d3accbd32de20468927d2bd9c7b620, type: 3}
       propertyPath: m_Size.x
@@ -6379,7 +6379,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2501965713422877846, guid: 20d3accbd32de20468927d2bd9c7b620, type: 3}
       propertyPath: m_SortingOrder
-      value: 1
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 7596980152447719877, guid: 20d3accbd32de20468927d2bd9c7b620, type: 3}
       propertyPath: m_Name
@@ -6798,6 +6798,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 638199666}
     m_Modifications:
+    - target: {fileID: 1029827884789818732, guid: 20d3accbd32de20468927d2bd9c7b620, type: 3}
+      propertyPath: m_SortingOrder
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2501965713422877846, guid: 20d3accbd32de20468927d2bd9c7b620, type: 3}
+      propertyPath: m_SortingOrder
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 7596980152447719877, guid: 20d3accbd32de20468927d2bd9c7b620, type: 3}
       propertyPath: m_Name
       value: Wall
