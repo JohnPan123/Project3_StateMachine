@@ -12,7 +12,7 @@ public class PlayerScript : StageEntityScript
 
     private Rigidbody2D playerRB;
 
-    private const float playerZeroSpeed = 0.1f;
+    private const float playerZeroSpeed = 0.05f;
     private const float entrySpeed = 7.77f;
     public new const string ObjectName = "Player";
 
@@ -164,7 +164,6 @@ public class PlayerScript : StageEntityScript
                                     private bool jumping = false;
                                     private bool stillJump = false;
                                     private bool animatorJumpTriggerSet = false;
-                                    private bool jumpVelocityUpdated = false; //Used to account for physics updates and frame update offsets.
                                     private const float initialJumpVel = 5f;
                                     private float currentJumpVal;
     private void CheckForJump()
@@ -198,8 +197,7 @@ public class PlayerScript : StageEntityScript
             else
                 currentJumpVal -= jumpIncr;
 
-
-            if (currentJumpVal <= 0f)
+            if (currentJumpVal < 0f)
                 jumping = stillJump = false;
 
             velocityForJumping.x = (stillJump ? 0f : playerRB.linearVelocityX);
@@ -210,10 +208,14 @@ public class PlayerScript : StageEntityScript
     }
 
                                 private bool falling = false;
+                                private bool animatorFallTriggerSet = false;
     private void CheckForFall()
     {
-        if (playerRB.linearVelocityY < 0f)
+        if (!DoingSomething() && playerRB.linearVelocityY < -playerZeroSpeed)
+        {
             falling = true;
+            animatorFallTriggerSet = false;
+        }
     }
 
 
@@ -299,7 +301,7 @@ public class PlayerScript : StageEntityScript
     }
 
 
-                                    [SerializeField] private float gravityMulitplier = 3f;
+                                    [SerializeField] private float gravityMulitplier = 2.7f;
                                     private Vector2 velocityDueToGravity = new Vector2(0 , -9.81f  * (1f / 50f));
     private void ExecuteGravity()
     {
@@ -436,9 +438,6 @@ public class PlayerScript : StageEntityScript
 
     protected override void StateEffects()
     {
-        if (jumpVelocityUpdated)
-            objectAR.SetFloat("Vertical Speed", playerRB.linearVelocityY);
-
         if (playerState == PlayerState.Idle)
         {
             objectAR.SetTrigger("Idle");
@@ -458,14 +457,19 @@ public class PlayerScript : StageEntityScript
         {
             if (!animatorJumpTriggerSet)
             {
-                Debug.Log(true);
                 objectAR.SetTrigger("Jumping");
                 animatorJumpTriggerSet = true;
             }
         }
 
         else if (playerState == PlayerState.Falling)
-            objectAR.SetTrigger("Falling");
+        {
+            if (!animatorFallTriggerSet)
+            {
+                objectAR.SetTrigger("Falling");
+                animatorFallTriggerSet = true;
+            }
+        }
 
         else if (playerState == PlayerState.Attack)
         {

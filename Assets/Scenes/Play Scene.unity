@@ -1664,6 +1664,10 @@ PrefabInstance:
       value: -0.00041747093
       objectReference: {fileID: 0}
     - target: {fileID: 7529574339952202466, guid: 125f29be8a3345a4d8851b3ac0f29460, type: 3}
+      propertyPath: m_CompositeOperation
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7529574339952202466, guid: 125f29be8a3345a4d8851b3ac0f29460, type: 3}
       propertyPath: m_SpriteTilingProperty.newSize.x
       value: 13
       objectReference: {fileID: 0}
@@ -8389,6 +8393,10 @@ PrefabInstance:
     - target: {fileID: 2501965713422877846, guid: 20d3accbd32de20468927d2bd9c7b620, type: 3}
       propertyPath: m_SortingOrder
       value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3586391441189896513, guid: 20d3accbd32de20468927d2bd9c7b620, type: 3}
+      propertyPath: m_CompositeOperation
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7596980152447719877, guid: 20d3accbd32de20468927d2bd9c7b620, type: 3}
       propertyPath: m_Name
