@@ -298,7 +298,7 @@ public class PlayerScript : StageEntityScript
     }
 
 
-                                    [SerializeField] private float gravityMulitplier = 5f;
+                                    [SerializeField] private float gravityMulitplier = 3f;
                                     private Vector2 velocityDueToGravity = new Vector2(0 , -9.81f  * (1f / 50f));
     private void ExecuteGravity()
     {
