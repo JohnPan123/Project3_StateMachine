@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 
 public class PlayerScript : StageEntityScript
 {
@@ -28,7 +29,8 @@ public class PlayerScript : StageEntityScript
         Dash = 3,
         Attack = 4,
         ReceivedHit = 5,
-        Dead = 6
+        Dead = 6,
+        Falling = 7
     }
 
     protected override void Start()
@@ -189,28 +191,36 @@ public class PlayerScript : StageEntityScript
     {
         if (jumping)
         {
-            if (!jumpVelocityUpdated)
-                jumpVelocityUpdated = true;
+            if (!jumpVelocityUpdated) { jumpVelocityUpdated = true; }
 
 
             if ((trackedRiseTime < allowedAdditionalRiseTime) && (jumpInput.ReadValue<float>() == 1))
                 trackedRiseTime += Time.deltaTime;
-
             else if ((trackedRiseTime < allowedAdditionalRiseTime) && (jumpInput.ReadValue<float>() == 0))
                 trackedRiseTime = allowedAdditionalRiseTime + 1f;
-
             else
                 currentJumpVal -= jumpIncr;
 
 
-            if (stillJump)
-                velocityForJumping.x = 0f;
-            else
-                velocityForJumping.x = playerRB.linearVelocityX;
+            if (currentJumpVal <= 0f)
+            {
+                jumping = stillJump = false;
+                falling = true;
+            }
 
+            velocityForJumping.x = (stillJump ? 0f : playerRB.linearVelocityX);
             velocityForJumping.y = currentJumpVal;
-
+            
             playerRB.linearVelocity = velocityForJumping;
+        }
+    }
+
+                                private bool falling = false;
+    private void ExecuteFall()
+    {
+        if (falling)
+        {
+
         }
     }
 
@@ -238,15 +248,14 @@ public class PlayerScript : StageEntityScript
             {
                 notOnGroundBecauseOfDash = false;
 
-                if (jumping && (currentJumpVal != 5f))
-                //If I did not have the second check (currentJumpVal != 5f),
+                if (falling)
+                //If I did not have the second check (currentJumpVal != initialJumpVel),
                 //sometimes the game would have a collision the same frame jump began
                 //and abruptly cut it off. This second check fixed it.
-                {
-                    jumping = stillJump = false;
-                    objectAR.SetBool("Jumping", false);
-                    objectAR.SetBool("Jump Landing Done", false);
-                }
+                    {
+                        falling = false;
+                        objectAR.SetBool("Jumping", false);
+                    }
             }
         
         else if (onCollisionEnterGameObject.layer == landingLayersDict["Island Under Layer"])
@@ -354,6 +363,9 @@ public class PlayerScript : StageEntityScript
         if (solidHitLanded)
             return true;
 
+        else if (falling)
+            return true;
+
         else if (jumping)
             return true;
 
@@ -411,6 +423,9 @@ public class PlayerScript : StageEntityScript
         else if (solidHitLanded)
             playerState = PlayerState.ReceivedHit;
 
+        else if (falling)
+            playerState = PlayerState.Falling;
+
         else if (jumping)
             playerState = PlayerState.Jump;
 
@@ -449,8 +464,11 @@ public class PlayerScript : StageEntityScript
 
         else if (playerState == PlayerState.Jump)
         {
-            objectAR.SetBool("Jumping" , true);
+            objectAR.SetBool("Jumping", true);
         }
+
+        else if (playerState == PlayerState.Falling)
+            objectAR.SetTrigger("Falling");
 
         else if (playerState == PlayerState.Attack)
         {
