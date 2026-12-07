@@ -77,7 +77,6 @@ public class PlayerScript : StageEntityScript
 
     void Update()
     {
-        //DebugFunction(false , true);
         if (!dead) { UpdateGameplayLogic(); }
 
         SetState();
@@ -129,13 +128,13 @@ public class PlayerScript : StageEntityScript
 
                                     private Vector2 velocityForDashing = new Vector2();
                                     private const float dashSpeedPeak = 20f;
-                                    private const float consideredLeftGroundForRaycaseCheck = 0.96f;
+                                    private const float distanceToGroundFromPlayerHeight = 0.83f;
+
                                     private float sprintSpeedForDashing = 5f;
                                     private float currentDashSpeed;
                                     private float direction;
                                     private bool notOnGroundBecauseOfDash = false;
                                     public float DashBarPercentToFill => (dashTimeTracker / timeBetweenDashes);
-                                    public float distanceToGroundFromPlayerHeight = 0.83f;
     private void ExecuteDash()
     {
         if (dashing)
@@ -233,21 +232,22 @@ public class PlayerScript : StageEntityScript
     {
         onCollisionEnterGameObject = collision.gameObject;
 
-        if (onCollisionEnterGameObject.layer == landingLayersDict["Ground Layer"] || onCollisionEnterGameObject.layer == landingLayersDict["Platform Layer"] ||
+        if (onCollisionEnterGameObject.layer == landingLayersDict["Ground Layer"] || 
+            onCollisionEnterGameObject.layer == landingLayersDict["Platform Layer"] ||
             onCollisionEnterGameObject.layer == landingLayersDict["Island Layer"])
-        {
-            notOnGroundBecauseOfDash = false;
-
-            if (jumping && (currentJumpVal != 5f))
-            //If I did not have the second check (currentJumpVal != 5f),
-            //sometimes the game would have a collision the same frame jump began
-            //and abruptly cut it off. This second check fixed it.
             {
-                jumping = stillJump = false;
-                objectAR.SetBool("Jumping", false);
-                objectAR.SetBool("Jump Landing Done", false);
+                notOnGroundBecauseOfDash = false;
+
+                if (jumping && (currentJumpVal != 5f))
+                //If I did not have the second check (currentJumpVal != 5f),
+                //sometimes the game would have a collision the same frame jump began
+                //and abruptly cut it off. This second check fixed it.
+                {
+                    jumping = stillJump = false;
+                    objectAR.SetBool("Jumping", false);
+                    objectAR.SetBool("Jump Landing Done", false);
+                }
             }
-        }
         
         else if (onCollisionEnterGameObject.layer == landingLayersDict["Island Under Layer"])
         {
@@ -367,12 +367,13 @@ public class PlayerScript : StageEntityScript
             return false;
     }
 
-    private void DebugFunction(bool logData , bool playerRayDraw)
+    private void DebugFunction(bool logData , bool playerRayDraw , float raySize)
     {
         if (logData)
             Debug.Log($"Solid Hit: {solidHitLanded} || Jumping: {jumping} || Dashing: {dashing} || Attacking: {attacking}");
+        
         if (playerRayDraw)
-        Debug.DrawRay(transform.position, Vector2.down * consideredLeftGroundForRaycaseCheck, Color.green);
+            Debug.DrawRay(transform.position , Vector2.down * raySize , Color.green);
     }
 
     private void EnableScript() //For animator use only
