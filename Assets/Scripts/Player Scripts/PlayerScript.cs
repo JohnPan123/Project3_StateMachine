@@ -216,12 +216,10 @@ public class PlayerScript : StageEntityScript
     }
 
                                 private bool falling = false;
-    private void ExecuteFall()
+    private void CheckForFall()
     {
-        if (falling)
-        {
-
-        }
+        if (playerRB.linearVelocityY <= 0f)
+            falling = false;
     }
 
 
