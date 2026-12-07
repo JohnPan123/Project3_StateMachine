@@ -88,6 +88,7 @@ public class PlayerScript : StageEntityScript
     private void UpdateGameplayLogic()
     {
         CheckForJump();
+        CheckForFall();
         CheckForDash();
         CheckForAttack();
     }
@@ -162,17 +163,16 @@ public class PlayerScript : StageEntityScript
 
                                     private bool jumping = false;
                                     private bool stillJump = false;
+                                    private bool animatorJumpTriggerSet = false;
                                     private bool jumpVelocityUpdated = false; //Used to account for physics updates and frame update offsets.
                                     private const float initialJumpVel = 5f;
                                     private float currentJumpVal;
     private void CheckForJump()
     {
         if (!DoingSomething() && jumpInput.triggered)
-        {
-            objectAR.SetFloat("Vertical Speed" , initialJumpVel);
-            
+        {            
             jumping = true;
-            jumpVelocityUpdated = false;
+            animatorJumpTriggerSet = false;
             
             if (Mathf.Abs(playerRB.linearVelocityX) <= playerZeroSpeed)
                 stillJump = true;
@@ -191,9 +191,6 @@ public class PlayerScript : StageEntityScript
     {
         if (jumping)
         {
-            if (!jumpVelocityUpdated) { jumpVelocityUpdated = true; }
-
-
             if ((trackedRiseTime < allowedAdditionalRiseTime) && (jumpInput.ReadValue<float>() == 1))
                 trackedRiseTime += Time.deltaTime;
             else if ((trackedRiseTime < allowedAdditionalRiseTime) && (jumpInput.ReadValue<float>() == 0))
@@ -203,10 +200,7 @@ public class PlayerScript : StageEntityScript
 
 
             if (currentJumpVal <= 0f)
-            {
                 jumping = stillJump = false;
-                falling = true;
-            }
 
             velocityForJumping.x = (stillJump ? 0f : playerRB.linearVelocityX);
             velocityForJumping.y = currentJumpVal;
@@ -218,8 +212,8 @@ public class PlayerScript : StageEntityScript
                                 private bool falling = false;
     private void CheckForFall()
     {
-        if (playerRB.linearVelocityY <= 0f)
-            falling = false;
+        if (playerRB.linearVelocityY < 0f)
+            falling = true;
     }
 
 
@@ -252,7 +246,7 @@ public class PlayerScript : StageEntityScript
                 //and abruptly cut it off. This second check fixed it.
                     {
                         falling = false;
-                        objectAR.SetBool("Jumping", false);
+                        objectAR.SetTrigger("Just Landed");
                     }
             }
         
@@ -462,7 +456,12 @@ public class PlayerScript : StageEntityScript
 
         else if (playerState == PlayerState.Jump)
         {
-            objectAR.SetBool("Jumping", true);
+            if (!animatorJumpTriggerSet)
+            {
+                Debug.Log(true);
+                objectAR.SetTrigger("Jumping");
+                animatorJumpTriggerSet = true;
+            }
         }
 
         else if (playerState == PlayerState.Falling)
