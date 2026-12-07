@@ -9,6 +9,6 @@ public class AHBDemonScript : MonoBehaviour
         GameObject objectCollidedWith = collision.gameObject;
 
         if (objectCollidedWith.name == PlayerScript.ObjectName)
-            objectCollidedWith.GetComponent<PlayerScript>().HealthLost(breathAttackDamage);
+            objectCollidedWith.GetComponent<PlayerScript>().LoseHealth(breathAttackDamage);
     }
 }

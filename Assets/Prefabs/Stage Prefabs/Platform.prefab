@@ -204,6 +204,7 @@ MonoBehaviour:
   noLayer:
     serializedVersion: 2
     m_Bits: 0
+  deactivationHeight: 0.13
   platformBox: {fileID: 2490437333366703045}
 --- !u!61 &2490437333366703045
 BoxCollider2D:

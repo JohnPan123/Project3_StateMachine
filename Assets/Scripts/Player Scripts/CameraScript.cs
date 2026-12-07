@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class CameraScript : MonoBehaviour
+public class CameraScript : GenericScript
 {
     [SerializeField] private GameObject player;
     [SerializeField] private Vector3 nextPosition = new Vector2();

@@ -31,8 +31,10 @@ public class PlayerScript : StageEntityScript
         Dead = 6
     }
 
-    private void Start()
+    protected override void Start()
     {
+        base.Start();
+
         horizontalMovementInput = InputSystem.actions.FindAction("Horizontal Movement");
         dashInput = InputSystem.actions.FindAction("Dash");
         jumpInput = InputSystem.actions.FindAction("Jumping");
@@ -56,31 +58,37 @@ public class PlayerScript : StageEntityScript
     {
         ExecuteGravity();
 
-        if (!dead)
-        {
-            if (solidHitLanded)
-                StaggerMovement();
-            else
-                HorizontalMovement();
+        if (dead) { playerRB.linearVelocityX = 0f; }
 
-            ExecuteJump();
-            ExecuteDash();
-            ExecuteAttack();
-        }   
+        else { FixedUpdateGameplayLogic(); }
     }
+
+    private void FixedUpdateGameplayLogic()
+    {
+        if (solidHitLanded)
+            StaggerMovement();
+        else
+            HorizontalMovement();
+
+        ExecuteJump();
+        ExecuteDash();
+        ExecuteAttack();
+    }
+
     void Update()
     {
         //DebugFunction(false , true);
-
-        if (!dead)
-        {
-            CheckForJump();
-            CheckForDash();
-            CheckForAttack();
-        }
+        if (!dead) { UpdateGameplayLogic(); }
 
         SetState();
         StateEffects();
+    }
+
+    private void UpdateGameplayLogic()
+    {
+        CheckForJump();
+        CheckForDash();
+        CheckForAttack();
     }
     //--------------------------------------------------| MOVEMENT FUNCTIONS
                                     private float sprintSpeed = 5f;
@@ -127,7 +135,7 @@ public class PlayerScript : StageEntityScript
                                     private float direction;
                                     private bool notOnGroundBecauseOfDash = false;
                                     public float DashBarPercentToFill => (dashTimeTracker / timeBetweenDashes);
-
+                                    public float distanceToGroundFromPlayerHeight = 0.83f;
     private void ExecuteDash()
     {
         if (dashing)
@@ -139,6 +147,9 @@ public class PlayerScript : StageEntityScript
 
             velocityForDashing.x = currentDashSpeed;
             velocityForDashing.y = 0;
+
+            if (Physics2D.Raycast(transform.position, Vector2.down, distanceToGroundFromPlayerHeight , landingLayersMask) == false)
+                notOnGroundBecauseOfDash = true;
 
             playerRB.linearVelocity = velocityForDashing;
 
@@ -372,7 +383,7 @@ public class PlayerScript : StageEntityScript
     //--------------------------------------------------|  MISCELLANEOUS FUNCTIONS
     //--------------------------------------------------|  PLAYER HEALTH FUNCTIONS
                                         private bool dead = false;
-    public void HealthLost(float healthLost)
+    public override void LoseHealth(float healthLost)
     {
         health -= healthLost;
         
@@ -383,7 +394,7 @@ public class PlayerScript : StageEntityScript
         }
     }
 
-    private void GameOver() //For animator use only
+    protected override void Death() //For animator use only
     {
         ChangeScene.ChangeSceneFunction("Game End Scene");
     }
@@ -391,7 +402,7 @@ public class PlayerScript : StageEntityScript
                                         public float GetPlayerHealth => health;
     //--------------------------------------------------| PLAYER HEALTH FUNCTIONS
     //--------------------------------------------------| STATE SETTING FUNCTIONS
-    private void SetState()
+    protected override void SetState()
     {
         if (dead)
             playerState = PlayerState.Dead;
@@ -415,7 +426,7 @@ public class PlayerScript : StageEntityScript
             playerState = PlayerState.Idle;
     }
 
-    private void StateEffects()
+    protected override void StateEffects()
     {
         if (jumpVelocityUpdated)
             objectAR.SetFloat("Vertical Speed", playerRB.linearVelocityY);

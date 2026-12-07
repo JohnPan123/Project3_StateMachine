@@ -9,7 +9,7 @@ public class ALHBMushroomScript : MonoBehaviour
     private void OnTriggerStay2D(Collider2D collision)
     {
         //This gameobject can only collide with the player. No need to check anything.
-        collision.gameObject.GetComponent<PlayerScript>().HealthLost(damageDone);
+        collision.gameObject.GetComponent<PlayerScript>().LoseHealth(damageDone);
         attackingLandingHitBox.SetActive(false);
     }
 

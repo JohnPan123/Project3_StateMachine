@@ -15,8 +15,10 @@ public class MushroomScript : MonsterScript
         TookHit = 3,
         Death = 4
     }
-    private void Start()
+    protected override void Start()
     {
+        base.Start();
+
         player = GameObject.Find(PlayerScript.ObjectName);
 
         objectAR = GetComponent<Animator>();
@@ -275,7 +277,7 @@ public class MushroomScript : MonsterScript
     //--------------------------------------------------| RECEIVE ATTACK FUNCTIONS
     //--------------------------------------------------| HEALTH FUNCTIONS
     private bool dead = false;
-    public override void LoseHealth(int healthLost)
+    public override void LoseHealth(float healthLost)
     {
         health -= healthLost;
 

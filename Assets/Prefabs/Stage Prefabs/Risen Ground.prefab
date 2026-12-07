@@ -112,6 +112,7 @@ MonoBehaviour:
   noLayer:
     serializedVersion: 2
     m_Bits: 0
+  deactivationHeight: 0.13
   platformBox: {fileID: -527532219890162530}
 --- !u!68 &-527532219890162530
 EdgeCollider2D:

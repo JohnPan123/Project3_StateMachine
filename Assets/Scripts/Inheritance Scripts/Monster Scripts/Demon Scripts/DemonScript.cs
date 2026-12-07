@@ -11,8 +11,10 @@ public class DemonScript : MonsterScript
         BreathAttack = 3
     }
 
-    private void Start()
+    protected override void Start()
     {
+        base.Start();
+
         player = GameObject.Find(PlayerScript.ObjectName);
 
         objectAR = GetComponent<Animator>();
@@ -140,7 +142,7 @@ public class DemonScript : MonsterScript
     //--------------------------------------------------| HEALTH FUNCTIONS
                                 private bool dead = false;
                                 private Vector2 deathSpriteOffset = new Vector2(0.7f , 0);
-    public override void LoseHealth(int healthLost)
+    public override void LoseHealth(float healthLost)
     {
         health -= healthLost;
 
