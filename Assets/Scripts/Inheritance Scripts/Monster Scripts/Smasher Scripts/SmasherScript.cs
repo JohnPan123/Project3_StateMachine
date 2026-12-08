@@ -1,8 +1,10 @@
+using UnityEditor.Animations;
 using UnityEngine;
 
 public class SmasherScript : MonsterScript
 {
     [SerializeField] private Rigidbody2D smasherRB;
+    private PlayerScript playerScript;
     private SmasherStates smasherState;
     private enum SmasherStates
     {
@@ -15,6 +17,7 @@ public class SmasherScript : MonsterScript
     {
         base.Start();
 
+        playerScript = player.GetComponent<PlayerScript>();
         smasherState = SmasherStates.Idle;
     }
 
@@ -89,12 +92,13 @@ public class SmasherScript : MonsterScript
         }
     }
 
-
-                                private const float verticalOffset = 1.3f;
+                                private const float verticalOffset = 1.7f;
                                 private float timeToTeleport = 2f;
                                 private float timeTrackerForTeleport = 0f;
                                 private bool doAttack = false;
                                 private bool attackAnimationTrigger = false;
+                                private float distanceToLanding = 0f;
+                                private float timeToLanding = 0f;
     protected override void MonsterAttackMove()
     {
         timeTrackerForTeleport += Time.deltaTime;
@@ -102,15 +106,19 @@ public class SmasherScript : MonsterScript
         if (timeTrackerForTeleport >= timeToTeleport)
         {
             transform.position = player.transform.position + (Vector3.up * verticalOffset);
+            distanceToLanding = Physics2D.Raycast(transform.position, Vector2.down, 10f, playerScript.landingLayersMask).distance;
+            timeToLanding = Mathf.Abs(distanceToLanding / descendingAttackSpeed);
+            objectAR.speed = 1 / timeToLanding;
+
             doAttack = attackAnimationTrigger = true;
             timeTrackerForTeleport = 0f;
         }
     }
 
                                 private bool pauseAfterAttack = false;
-                                private float timeToWaitAfterAttack = 1.5f;
+                                private float timeToWaitAfterAttack = 1f;
                                 private float timeTrackerForAfterAttackWait = 0f;
-                                private float ascendingSpeed = 1.5f;
+                                private float ascendingSpeed = 2f;
     private void WaitAfterAttack()
     {
         timeTrackerForAfterAttackWait += Time.deltaTime;
@@ -118,7 +126,11 @@ public class SmasherScript : MonsterScript
         transform.Translate(Vector2.up * Time.deltaTime * ascendingSpeed);
 
         if (timeTrackerForAfterAttackWait >= timeToWaitAfterAttack)
+        {
+            objectAR.speed = 1f;
             pauseAfterAttack = false;
+            timeTrackerForAfterAttackWait = 0f;
+        }
     }
     //--------------------------------------------------| MOVEMENT FUNCTIONS
     //--------------------------------------------------| ATTACKING FUNCTIONS
@@ -146,7 +158,7 @@ public class SmasherScript : MonsterScript
         }
     }
 
-                                private float descendingAttackSpeed = -5f;
+                                private float descendingAttackSpeed = -7f;
     private void ExecuteAttack()
     {
         if (doAttack) { smasherRB.linearVelocityY = descendingAttackSpeed; }
@@ -158,7 +170,7 @@ public class SmasherScript : MonsterScript
         collisionObject = other.gameObject;
 
         if (collisionObject.layer == PlayerScript.landingLayersDict["Player Layer"])
-            player.GetComponent<PlayerScript>().LoseHealth(5f);
+            playerScript.LoseHealth(5f);
 
         else if (collisionObject.layer == PlayerScript.landingLayersDict["Ground Layer"] || collisionObject.layer == PlayerScript.landingLayersDict["Platform Layer"])
         {
@@ -224,7 +236,7 @@ public class SmasherScript : MonsterScript
             objectAR.SetTrigger("Dead");
 
         else if (smasherState == SmasherStates.Attack)
-        {
+        {                
             if (attackAnimationTrigger)
             {
                 objectAR.SetTrigger("Attack");

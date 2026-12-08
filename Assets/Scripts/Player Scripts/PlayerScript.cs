@@ -18,7 +18,7 @@ public class PlayerScript : StageEntityScript
 
     [SerializeField] private List<BoxCollider2D> attackHitBoxes;
     public static Dictionary<string, int> landingLayersDict = new Dictionary<string , int>();
-    [SerializeField] private LayerMask landingLayersMask;
+    public LayerMask landingLayersMask;
     
     private PlayerState playerState;
     private enum PlayerState
@@ -37,8 +37,6 @@ public class PlayerScript : StageEntityScript
     {
         base.Start();
         landingLayersDict.Clear();
-
-        Debug.Log(true);
 
         horizontalMovementInput = InputSystem.actions.FindAction("Horizontal Movement");
         dashInput = InputSystem.actions.FindAction("Dash");

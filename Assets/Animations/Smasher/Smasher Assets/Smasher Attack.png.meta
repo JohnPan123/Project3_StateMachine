@@ -1,43 +1,31 @@
 fileFormatVersion: 2
-guid: ecc53878997050c45bdb075c723f9ef0
+guid: 6c98e5ef20c558f4f9fec96e276c7fb8
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8800674282940891994
-    second: Enemy3No-Move-AttackSmashStart_0
+      213: -3801439757722735579
+    second: Enemy3No-Move-SmashEnd_0
   - first:
-      213: 7059174939733703851
-    second: Enemy3No-Move-AttackSmashStart_1
+      213: 5103274815791851204
+    second: Enemy3No-Move-SmashEnd_1
   - first:
-      213: 8808176892804712893
-    second: Enemy3No-Move-AttackSmashStart_2
+      213: 5185232631409145462
+    second: Enemy3No-Move-SmashEnd_2
   - first:
-      213: 7532257173051118999
-    second: Enemy3No-Move-AttackSmashStart_3
+      213: 219941642540237180
+    second: Enemy3No-Move-SmashEnd_3
   - first:
-      213: 1356726567464808967
-    second: Enemy3No-Move-AttackSmashStart_4
+      213: -3000292933373131135
+    second: Enemy3No-Move-SmashEnd_4
   - first:
-      213: 5600212147655430360
-    second: Enemy3No-Move-AttackSmashStart_5
+      213: -6596897181695606765
+    second: Enemy3No-Move-SmashEnd_5
   - first:
-      213: 8837354227439260892
-    second: Enemy3No-Move-AttackSmashStart_6
+      213: 8236517645494677279
+    second: Enemy3No-Move-SmashEnd_6
   - first:
-      213: -7328728441424297576
-    second: Enemy3No-Move-AttackSmashStart_7
-  - first:
-      213: 5170524242060383293
-    second: Enemy3No-Move-AttackSmashStart_8
-  - first:
-      213: 7647064870438675075
-    second: Enemy3No-Move-AttackSmashStart_9
-  - first:
-      213: -249057006195236874
-    second: Enemy3No-Move-AttackSmashStart_10
-  - first:
-      213: -7754473731503768982
-    second: Enemy3No-Move-AttackSmashStart_11
+      213: 4748066692159423427
+    second: Enemy3No-Move-SmashEnd_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -142,11 +130,24 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Enemy3No-Move-AttackSmashStart_0
+      name: Enemy3No-Move-SmashEnd_0
       rect:
         serializedVersion: 2
         x: 0
@@ -161,14 +162,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a538b92e1a6422a70800000000000000
-      internalID: 8800674282940891994
+      spriteID: 52ca3e56ea29e3bc0800000000000000
+      internalID: -3801439757722735579
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy3No-Move-AttackSmashStart_1
+      name: Enemy3No-Move-SmashEnd_1
       rect:
         serializedVersion: 2
         x: 64
@@ -183,14 +184,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: bacba22e43a37f160800000000000000
-      internalID: 7059174939733703851
+      spriteID: 4c6687a186972d640800000000000000
+      internalID: 5103274815791851204
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy3No-Move-AttackSmashStart_2
+      name: Enemy3No-Move-SmashEnd_2
       rect:
         serializedVersion: 2
         x: 128
@@ -205,14 +206,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: db9cd6e573eec3a70800000000000000
-      internalID: 8808176892804712893
+      spriteID: 676f7e01b95a5f740800000000000000
+      internalID: 5185232631409145462
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy3No-Move-AttackSmashStart_3
+      name: Enemy3No-Move-SmashEnd_3
       rect:
         serializedVersion: 2
         x: 192
@@ -227,14 +228,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7959994cdf3f78860800000000000000
-      internalID: 7532257173051118999
+      spriteID: c714de232c36d0300800000000000000
+      internalID: 219941642540237180
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy3No-Move-AttackSmashStart_4
+      name: Enemy3No-Move-SmashEnd_4
       rect:
         serializedVersion: 2
         x: 256
@@ -249,14 +250,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7023317ff9f04d210800000000000000
-      internalID: 1356726567464808967
+      spriteID: 1860e2c2971dc56d0800000000000000
+      internalID: -3000292933373131135
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy3No-Move-AttackSmashStart_5
+      name: Enemy3No-Move-SmashEnd_5
       rect:
         serializedVersion: 2
         x: 320
@@ -271,14 +272,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8d054dfe643f7bd40800000000000000
-      internalID: 5600212147655430360
+      spriteID: 310024117fc1374a0800000000000000
+      internalID: -6596897181695606765
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy3No-Move-AttackSmashStart_6
+      name: Enemy3No-Move-SmashEnd_6
       rect:
         serializedVersion: 2
         x: 384
@@ -293,14 +294,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: cd450d8f8d694aa70800000000000000
-      internalID: 8837354227439260892
+      spriteID: f1f62fdd82dfd4270800000000000000
+      internalID: 8236517645494677279
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy3No-Move-AttackSmashStart_7
+      name: Enemy3No-Move-SmashEnd_7
       rect:
         serializedVersion: 2
         x: 448
@@ -315,96 +316,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8914a91df402b4a90800000000000000
-      internalID: -7328728441424297576
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Enemy3No-Move-AttackSmashStart_8
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d341e8e476461c740800000000000000
-      internalID: 5170524242060383293
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Enemy3No-Move-AttackSmashStart_9
-      rect:
-        serializedVersion: 2
-        x: 576
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 382add8dbf4df1a60800000000000000
-      internalID: 7647064870438675075
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Enemy3No-Move-AttackSmashStart_10
-      rect:
-        serializedVersion: 2
-        x: 640
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6ff19e0f8fb2b8cf0800000000000000
-      internalID: -249057006195236874
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Enemy3No-Move-AttackSmashStart_11
-      rect:
-        serializedVersion: 2
-        x: 704
-        y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a6abe95e933926490800000000000000
-      internalID: -7754473731503768982
+      spriteID: 3c3c60c008584e140800000000000000
+      internalID: 4748066692159423427
       vertices: []
       indices: 
       edges: []
@@ -413,7 +326,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5f82a743f8a955e49a34a6b0372fa534
+    spriteID: b1365c92843d85a42ac748eec427a3f7
     internalID: 0
     vertices: []
     indices: 
@@ -423,20 +336,16 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":12.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Enemy3No-Move-AttackSmashStart_0: 8800674282940891994
-      Enemy3No-Move-AttackSmashStart_1: 7059174939733703851
-      Enemy3No-Move-AttackSmashStart_10: -249057006195236874
-      Enemy3No-Move-AttackSmashStart_11: -7754473731503768982
-      Enemy3No-Move-AttackSmashStart_2: 8808176892804712893
-      Enemy3No-Move-AttackSmashStart_3: 7532257173051118999
-      Enemy3No-Move-AttackSmashStart_4: 1356726567464808967
-      Enemy3No-Move-AttackSmashStart_5: 5600212147655430360
-      Enemy3No-Move-AttackSmashStart_6: 8837354227439260892
-      Enemy3No-Move-AttackSmashStart_7: -7328728441424297576
-      Enemy3No-Move-AttackSmashStart_8: 5170524242060383293
-      Enemy3No-Move-AttackSmashStart_9: 7647064870438675075
+      Enemy3No-Move-SmashEnd_0: -3801439757722735579
+      Enemy3No-Move-SmashEnd_1: 5103274815791851204
+      Enemy3No-Move-SmashEnd_2: 5185232631409145462
+      Enemy3No-Move-SmashEnd_3: 219941642540237180
+      Enemy3No-Move-SmashEnd_4: -3000292933373131135
+      Enemy3No-Move-SmashEnd_5: -6596897181695606765
+      Enemy3No-Move-SmashEnd_6: 8236517645494677279
+      Enemy3No-Move-SmashEnd_7: 4748066692159423427
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
