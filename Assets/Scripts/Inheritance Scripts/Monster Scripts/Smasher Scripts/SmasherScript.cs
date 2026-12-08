@@ -19,20 +19,21 @@ public class SmasherScript : MonsterScript
 
     void Update()
     {
-        if (!dead)
-        {
-            SmasherMove();
-
-            if (!attacking)
-                MonsterDetectAttack();
-
-            DirectionSetting();
-        }
+        if (!dead) { UpdateAliveGameplayLogic(); }
 
         SetState();
         StateEffects();
     }
 
+    private void UpdateAliveGameplayLogic()
+    {
+        SmasherMove();
+
+        if (!attacking)
+            MonsterDetectAttack();
+
+        DirectionSetting();
+    }
     //--------------------------------------------------| MOVEMENT FUNCTIONS
     private void SmasherMove()
     {
