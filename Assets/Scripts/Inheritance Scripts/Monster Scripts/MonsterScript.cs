@@ -4,7 +4,7 @@ public abstract class MonsterScript : StageEntityScript
 {
     [SerializeField] protected LayerMask playerLayer;
     [SerializeField] protected BoxCollider2D attackCollider;
-    [SerializeField] protected GameObject player;
+    protected GameObject player;
     protected override void Start()
     {
         base.Start();

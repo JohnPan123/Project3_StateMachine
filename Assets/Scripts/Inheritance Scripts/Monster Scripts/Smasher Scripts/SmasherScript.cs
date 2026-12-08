@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class SmasherScript : MonsterScript
 {
+    [SerializeField] private Rigidbody2D smasherRB;
+    [SerializeField] private LayerMask landingLayers;
     private SmasherStates smasherState;
     private enum SmasherStates
     {
@@ -43,6 +45,7 @@ public class SmasherScript : MonsterScript
         else if (attacking)
             MonsterAttackMove();
     }
+
                                 private Vector3 moveVector = new Vector3(demonSpeed, 0f, 0f);
                                 private const float demonSpeed = 3.5f;
                                 [SerializeField] private float timeToChangeMove = 1f;
@@ -80,11 +83,16 @@ public class SmasherScript : MonsterScript
 
                                 private const float verticalOffset = 1.3f;
                                 private const float demonAttackSpeed = 4.5f;
+                                private const float activationDistance = 0.1f;
+                                private bool doAttack = false;
     protected override void MonsterAttackMove()
     {
         moveVector = ((player.transform.position + (Vector3)(Vector2.up * verticalOffset)) - transform.position).normalized;
 
-        transform.Translate(moveVector * demonAttackSpeed * Time.deltaTime);
+        if (Mathf.Abs(transform.position.x - player.transform.position.x) < activationDistance)
+            doAttack = true;
+        else
+            transform.Translate(moveVector * demonAttackSpeed * Time.deltaTime);
     }
     //--------------------------------------------------| MOVEMENT FUNCTIONS
     //--------------------------------------------------| ATTACKING FUNCTIONS
@@ -108,6 +116,26 @@ public class SmasherScript : MonsterScript
                 break;
             }
         }
+    }
+
+                                private float descendingAttackSpeed = 1f;
+    private void ExecuteAttack()
+    {
+        if (doAttack)
+        {
+            smasherRB.linearVelocityY = -descendingAttackSpeed;
+        }
+    }
+
+                                private GameObject collisionObject;
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        collisionObject = collision.gameObject;
+
+        if (collisionObject.layer == (int)playerLayer)
+            Debug.Log("Need To Implement");
+        else 
+
     }
     //--------------------------------------------------| ATTACKING FUNCTIONS
 
