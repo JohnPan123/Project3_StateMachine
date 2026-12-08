@@ -3,7 +3,6 @@ using UnityEngine;
 public class SmasherScript : MonsterScript
 {
     [SerializeField] private Rigidbody2D smasherRB;
-    [SerializeField] private LayerMask landingLayers;
     private SmasherStates smasherState;
     private enum SmasherStates
     {
@@ -17,6 +16,11 @@ public class SmasherScript : MonsterScript
         base.Start();
 
         smasherState = SmasherStates.Idle;
+    }
+
+    private void FixedUpdate()
+    {
+        ExecuteAttack();
     }
 
     void Update()
@@ -128,13 +132,13 @@ public class SmasherScript : MonsterScript
     }
 
                                 private GameObject collisionObject;
-    private void OnCollisionEnter2D(Collision2D collision)
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        collisionObject = collision.gameObject;
+        collisionObject = other.gameObject;
 
         if (collisionObject.layer == (int)playerLayer)
             player.GetComponent<PlayerScript>().LoseHealth(5f);
-        else if (collisionObject.layer == PlayerScript.landingLayersDict["Ground"] || collisionObject.layer == PlayerScript.landingLayersDict["Platform"])
+        else if (collisionObject.layer == PlayerScript.landingLayersDict["Ground Layer"] || collisionObject.layer == PlayerScript.landingLayersDict["Platform Layer"])
         {
             smasherRB.linearVelocityY = -descendingAttackSpeed;
         }
