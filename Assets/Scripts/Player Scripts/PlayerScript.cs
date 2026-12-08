@@ -1,7 +1,7 @@
-using UnityEngine;
-using UnityEngine.InputSystem;
 using System.Collections.Generic;
 using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerScript : StageEntityScript
 {
@@ -36,6 +36,9 @@ public class PlayerScript : StageEntityScript
     protected override void Start()
     {
         base.Start();
+        landingLayersDict.Clear();
+
+        Debug.Log(true);
 
         horizontalMovementInput = InputSystem.actions.FindAction("Horizontal Movement");
         dashInput = InputSystem.actions.FindAction("Dash");
@@ -44,6 +47,8 @@ public class PlayerScript : StageEntityScript
 
         landingLayersDict.Add("Ground Layer" , LayerMask.NameToLayer("Ground"));
         landingLayersDict.Add("Platform Layer" , LayerMask.NameToLayer("Platform"));
+        landingLayersDict.Add("Player Layer", LayerMask.NameToLayer("Default"));
+
 
         playerRB = GetComponent<Rigidbody2D>();
 
@@ -264,6 +269,8 @@ public class PlayerScript : StageEntityScript
                     }
             }
     }
+
+    private float colliderXPosition = 0;
     private void OnTriggerEnter2D(Collider2D collision)
     {
         onCollisionEnterGameObject = collision.gameObject;
@@ -273,8 +280,15 @@ public class PlayerScript : StageEntityScript
             solidHitLanded = animationDamageTrigger = true;
             attacking = jumping = dashing = false;
 
+            if (onCollisionEnterGameObject.GetComponent<ALHBMushroomScript>() != null)
+                colliderXPosition = onCollisionEnterGameObject.GetComponent<ALHBMushroomScript>().GetParent.transform.position.x;
+
+            else if (onCollisionEnterGameObject.GetComponent<SmasherScript>() != null)
+                colliderXPosition = onCollisionEnterGameObject.transform.position.x;
+
+
             //Handles stagger movement and direction
-            if (onCollisionEnterGameObject.GetComponent<ALHBMushroomScript>().GetParent.transform.position.x > transform.position.x) 
+            if (colliderXPosition > transform.position.x) 
             {
                 staggerMovement.x = -staggerMovementSpeed;
 

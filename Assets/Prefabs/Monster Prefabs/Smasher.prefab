@@ -113,9 +113,6 @@ MonoBehaviour:
     m_Bits: 1
   attackCollider: {fileID: 1448708247572174919}
   smasherRB: {fileID: 4166772688353658598}
-  landingLayers:
-    serializedVersion: 2
-    m_Bits: 0
   timeToChangeMove: 1
 --- !u!61 &1448708247572174919
 BoxCollider2D:
@@ -147,7 +144,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -182,7 +179,7 @@ Rigidbody2D:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0

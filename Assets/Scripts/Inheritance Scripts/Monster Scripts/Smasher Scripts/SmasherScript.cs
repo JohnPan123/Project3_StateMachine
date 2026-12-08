@@ -20,6 +20,7 @@ public class SmasherScript : MonsterScript
 
     private void FixedUpdate()
     {
+        SmasherMove();
         ExecuteAttack();
     }
 
@@ -33,25 +34,27 @@ public class SmasherScript : MonsterScript
 
     private void UpdateAliveGameplayLogic()
     {
-        SmasherMove();
-
-        if (!attacking)
+        if (pauseAfterAttack)
+            WaitAfterAttack();
+        
+        else if (!attacking)
             MonsterDetectAttack();
-
+        
         DirectionSetting();
     }
     //--------------------------------------------------| MOVEMENT FUNCTIONS
     private void SmasherMove()
     {
-        if (!attacking)
-            MonsterBaseMove();
-
-        else if (attacking)
-            MonsterAttackMove();
+        if (!(pauseAfterAttack || doAttack))
+        {
+            if (!attacking)
+                MonsterBaseMove();
+            else if (attacking)
+                MonsterAttackMove();
+        }
     }
 
-                                private Vector3 moveVector = new Vector3(demonSpeed, 0f, 0f);
-                                private const float demonSpeed = 3.5f;
+                                private const float smasherSpeed = 3.5f;
                                 [SerializeField] private float timeToChangeMove = 1f;
                                 private float timeTillMoveChange = 0f;
                                 private int movePhase = 0;
@@ -72,34 +75,54 @@ public class SmasherScript : MonsterScript
         switch (movePhase)
         {
             case 0:
+                smasherRB.linearVelocityX = 0f;
                 break;
             case 1:
-                transform.Translate(-moveVector * Time.deltaTime);
+                smasherRB.linearVelocityX = -smasherSpeed;
                 break;
             case 2:
+                smasherRB.linearVelocityX = 0f;
                 break;
             case 3:
-                transform.Translate(moveVector * Time.deltaTime);
+                smasherRB.linearVelocityX = smasherSpeed;
                 break;
         }
     }
 
 
                                 private const float verticalOffset = 1.3f;
-                                private const float demonAttackSpeed = 4.5f;
-                                private const float activationDistance = 0.1f;
+                                private float timeToTeleport = 2f;
+                                private float timeTrackerForTeleport = 0f;
                                 private bool doAttack = false;
+                                private bool attackAnimationTrigger = false;
     protected override void MonsterAttackMove()
     {
-        moveVector = ((player.transform.position + (Vector3)(Vector2.up * verticalOffset)) - transform.position).normalized;
+        timeTrackerForTeleport += Time.deltaTime;
 
-        if (Mathf.Abs(transform.position.x - player.transform.position.x) < activationDistance)
-            doAttack = true;
-        else
-            transform.Translate(moveVector * demonAttackSpeed * Time.deltaTime);
+        if (timeTrackerForTeleport >= timeToTeleport)
+        {
+            transform.position = player.transform.position + (Vector3.up * verticalOffset);
+            doAttack = attackAnimationTrigger = true;
+            timeTrackerForTeleport = 0f;
+        }
+    }
+
+                                private bool pauseAfterAttack = false;
+                                private float timeToWaitAfterAttack = 1.5f;
+                                private float timeTrackerForAfterAttackWait = 0f;
+                                private float ascendingSpeed = 1.5f;
+    private void WaitAfterAttack()
+    {
+        timeTrackerForAfterAttackWait += Time.deltaTime;
+
+        transform.Translate(Vector2.up * Time.deltaTime * ascendingSpeed);
+
+        if (timeTrackerForAfterAttackWait >= timeToWaitAfterAttack)
+            pauseAfterAttack = false;
     }
     //--------------------------------------------------| MOVEMENT FUNCTIONS
     //--------------------------------------------------| ATTACKING FUNCTIONS
+                                
                                 private const float verticalViewRange = 2.7f;
                                 private const float verticalViewIncr = verticalViewRange / 5f;
                                 private const float horizontalViewRange = 3f;
@@ -116,19 +139,17 @@ public class SmasherScript : MonsterScript
 
             if (Physics2D.Raycast(transform.position, rayDirection, rayDirection.magnitude, playerLayer))
             {
+                smasherRB.linearVelocityX = 0f;
                 attacking = true;
                 break;
             }
         }
     }
 
-                                private float descendingAttackSpeed = -1f;
+                                private float descendingAttackSpeed = -5f;
     private void ExecuteAttack()
     {
-        if (doAttack)
-        {
-            smasherRB.linearVelocityY = descendingAttackSpeed;
-        }
+        if (doAttack) { smasherRB.linearVelocityY = descendingAttackSpeed; }
     }
 
                                 private GameObject collisionObject;
@@ -136,16 +157,22 @@ public class SmasherScript : MonsterScript
     {
         collisionObject = other.gameObject;
 
-        if (collisionObject.layer == (int)playerLayer)
+        if (collisionObject.layer == PlayerScript.landingLayersDict["Player Layer"])
             player.GetComponent<PlayerScript>().LoseHealth(5f);
+
         else if (collisionObject.layer == PlayerScript.landingLayersDict["Ground Layer"] || collisionObject.layer == PlayerScript.landingLayersDict["Platform Layer"])
         {
-            smasherRB.linearVelocityY = -descendingAttackSpeed;
+            smasherRB.linearVelocityY = 0f;
+            FinishedDoingAttack();
         }
+    }
 
+    private void FinishedDoingAttack()
+    {
+        doAttack = attacking = false;
+        pauseAfterAttack = true;
     }
     //--------------------------------------------------| ATTACKING FUNCTIONS
-
     //--------------------------------------------------| HEALTH FUNCTIONS
                                 private bool dead = false;
                                 private Vector2 deathSpriteOffset = new Vector2(0.7f, 0);
@@ -178,10 +205,13 @@ public class SmasherScript : MonsterScript
         if (dead)
             smasherState = SmasherStates.Death;
 
-        else if (attacking)
+        else if (pauseAfterAttack)
+            smasherState = SmasherStates.Idle;
+
+        else if (doAttack)
             smasherState = SmasherStates.Attack;
         
-        else if (movePhase == 1 || movePhase == 3)
+        else if (Mathf.Abs(smasherRB.linearVelocityX) > 0)
             smasherState = SmasherStates.Move;
         
         else
@@ -194,7 +224,13 @@ public class SmasherScript : MonsterScript
             objectAR.SetTrigger("Dead");
 
         else if (smasherState == SmasherStates.Attack)
-            objectAR.SetTrigger("Attack");
+        {
+            if (attackAnimationTrigger)
+            {
+                objectAR.SetTrigger("Attack");
+                attackAnimationTrigger = false;
+            }
+        }
 
         else if (smasherState == SmasherStates.Move)
             objectAR.SetTrigger("Move");
@@ -204,14 +240,12 @@ public class SmasherScript : MonsterScript
     }
     private void DirectionSetting()
     {
-        if ((movePhase == 0) || (movePhase == 2))
+        if (Mathf.Abs(smasherRB.linearVelocityX) <= 0.01f)
             objectSR.flipX = objectSR.flipX;
 
-        else if (movePhase == 1)
-            objectSR.flipX = false;
+        else 
+            objectSR.flipX = (smasherRB.linearVelocityX < 0f) ? false : true;
 
-        else
-            objectSR.flipX = true;
     }
     //--------------------------------------------------| STATE SETTING FUNCTIONS
 }
