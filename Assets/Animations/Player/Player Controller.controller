@@ -91,6 +91,9 @@ AnimatorStateTransition:
   - m_ConditionMode: 1
     m_ConditionEvent: Falling
     m_EventTreshold: 0
+  - m_ConditionMode: 2
+    m_ConditionEvent: Still Jump
+    m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 7987967671294049189}
   m_Solo: 0
@@ -304,6 +307,34 @@ AnimatorStateTransition:
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 1
+--- !u!1101 &-4729065670153175754
+AnimatorStateTransition:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_Conditions:
+  - m_ConditionMode: 1
+    m_ConditionEvent: Falling
+    m_EventTreshold: 0
+  - m_ConditionMode: 1
+    m_ConditionEvent: Still Jump
+    m_EventTreshold: 0
+  m_DstStateMachine: {fileID: 0}
+  m_DstState: {fileID: 8461285492886632277}
+  m_Solo: 0
+  m_Mute: 0
+  m_IsExit: 0
+  serializedVersion: 3
+  m_TransitionDuration: 0
+  m_TransitionOffset: 0
+  m_ExitTime: 0.75
+  m_HasExitTime: 0
+  m_HasFixedDuration: 0
+  m_InterruptionSource: 0
+  m_OrderedInterruption: 1
+  m_CanTransitionToSelf: 0
 --- !u!1101 &-4483673535312616826
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
@@ -573,6 +604,12 @@ AnimatorController:
     m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 9100000}
+  - m_Name: Still Jump
+    m_Type: 4
+    m_DefaultFloat: 0
+    m_DefaultInt: 0
+    m_DefaultBool: 0
+    m_Controller: {fileID: 9100000}
   - m_Name: Hit Direction
     m_Type: 4
     m_DefaultFloat: 0
@@ -837,31 +874,32 @@ AnimatorStateMachine:
     m_Position: {x: -320, y: 180, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -3008121730246984599}
-    m_Position: {x: -80, y: 180, z: 0}
+    m_Position: {x: -60, y: 180, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 1159393255471301561}
-    m_Position: {x: -10, y: 100, z: 0}
+    m_Position: {x: -140, y: 120, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 12772495283649020}
-    m_Position: {x: -10, y: 40, z: 0}
+    m_Position: {x: -140, y: 30, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 274276030417885279}
-    m_Position: {x: 30, y: -40, z: 0}
+    m_Position: {x: -50, y: -50, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -4902269384820892793}
-    m_Position: {x: -230, y: -30, z: 0}
+    m_Position: {x: -560, y: -130, z: 0}
   m_ChildStateMachines: []
   m_AnyStateTransitions:
   - {fileID: -258837867275021178}
   - {fileID: 8620884904384231782}
   - {fileID: -2885435294250202078}
   - {fileID: -6660655394353027643}
+  - {fileID: -4729065670153175754}
   m_EntryTransitions: []
   m_StateMachineTransitions: {}
   m_StateMachineBehaviours: []
-  m_AnyStatePosition: {x: -350, y: 80, z: 0}
-  m_EntryPosition: {x: -220, y: -130, z: 0}
-  m_ExitPosition: {x: 0, y: -110, z: 0}
+  m_AnyStatePosition: {x: -540, y: 90, z: 0}
+  m_EntryPosition: {x: -260, y: -130, z: 0}
+  m_ExitPosition: {x: 220, y: -160, z: 0}
   m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
   m_DefaultState: {fileID: 274276030417885279}
 --- !u!1101 &2298689193470150130

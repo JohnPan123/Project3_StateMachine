@@ -199,7 +199,7 @@ public class PlayerScript : StageEntityScript
                 currentJumpVal -= jumpIncr;
 
             if (currentJumpVal < 0f)
-                jumping = stillJump = false;
+                jumping = false;
 
             velocityForJumping.x = (stillJump ? 0f : playerRB.linearVelocityX);
             velocityForJumping.y = currentJumpVal;
@@ -225,7 +225,7 @@ public class PlayerScript : StageEntityScript
         {
             currentJumpVal -= jumpIncr;
 
-            velocityForJumping.x = (stillJump ? 0f : playerRB.linearVelocityX);
+            velocityForJumping.x = (stillJump || notOnGroundBecauseOfDash ? 0f : playerRB.linearVelocityX);
             velocityForJumping.y = currentJumpVal;
 
             playerRB.linearVelocity = velocityForJumping;
@@ -261,7 +261,7 @@ public class PlayerScript : StageEntityScript
                 //sometimes the game would have a collision the same frame jump began
                 //and abruptly cut it off. This second check fixed it.
                     {
-                        falling = false;
+                        falling = stillJump = false;
                         currentJumpVal = 0f;
                         objectAR.SetTrigger("Just Landed");
                     }
@@ -483,6 +483,11 @@ public class PlayerScript : StageEntityScript
             {
                 objectAR.SetTrigger("Falling");
                 animatorFallTriggerSet = true;
+
+                if ((Mathf.Abs(playerRB.linearVelocityX) < playerZeroSpeed) || (notOnGroundBecauseOfDash))
+                    objectAR.SetBool("Still Jump", true);
+                else
+                    objectAR.SetBool("Still Jump", false);
             }
         }
 

@@ -15,14 +15,7 @@ public class DemonScript : MonsterScript
     {
         base.Start();
 
-        player = GameObject.Find(PlayerScript.ObjectName);
-
-        objectAR = GetComponent<Animator>();
-        objectSR = GetComponent<SpriteRenderer>();
-
         demonState = DemonStates.Idle;
-
-        health = 3;
     }
 
     void Update()

@@ -19,12 +19,7 @@ public class MushroomScript : MonsterScript
     {
         base.Start();
 
-        player = GameObject.Find(PlayerScript.ObjectName);
-
-        objectAR = GetComponent<Animator>();
-        objectSR = GetComponent<SpriteRenderer>();
         mushroomRB = GetComponent<Rigidbody2D>();
-
         mushroomState = MushroomStates.Idle;
     }
 
@@ -54,7 +49,6 @@ public class MushroomScript : MonsterScript
     {
         if (attackMove)
             MonsterAttackMove();
-
         else
             MonsterBaseMove();
     }
