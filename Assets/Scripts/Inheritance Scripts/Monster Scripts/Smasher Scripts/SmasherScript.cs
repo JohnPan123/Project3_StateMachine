@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using UnityEditor.Animations;
 using UnityEngine;
 
@@ -99,6 +100,7 @@ public class SmasherScript : MonsterScript
                                 private bool attackAnimationTrigger = false;
                                 private float distanceToLanding = 0f;
                                 private float timeToLanding = 0f;
+                                [SerializeField] private float measuredPercentThatLooksGood = 1f;
     protected override void MonsterAttackMove()
     {
         timeTrackerForTeleport += Time.deltaTime;
@@ -107,8 +109,8 @@ public class SmasherScript : MonsterScript
         {
             transform.position = player.transform.position + (Vector3.up * verticalOffset);
             distanceToLanding = Physics2D.Raycast(transform.position, Vector2.down, 10f, playerScript.landingLayersMask).distance;
-            timeToLanding = Mathf.Abs(distanceToLanding / descendingAttackSpeed);
-            objectAR.speed = 1 / timeToLanding;
+            timeToLanding = distanceToLanding / descendingAttackSpeed;
+            objectAR.speed = Mathf.Abs(1 / timeToLanding) * measuredPercentThatLooksGood;
 
             doAttack = attackAnimationTrigger = true;
             timeTrackerForTeleport = 0f;
