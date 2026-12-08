@@ -46,7 +46,6 @@ public class MushroomScript : MonsterScript
         else
             MonsterDetectAttack();
 
-
         SetState();
         StateEffects();
     }

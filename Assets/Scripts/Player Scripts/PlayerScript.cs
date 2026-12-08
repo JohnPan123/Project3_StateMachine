@@ -73,6 +73,7 @@ public class PlayerScript : StageEntityScript
             HorizontalMovement();
 
         ExecuteJump();
+        ExecuteFall();
         ExecuteDash();
         ExecuteAttack();
     }
@@ -218,6 +219,19 @@ public class PlayerScript : StageEntityScript
         }
     }
 
+    private void ExecuteFall()
+    {
+        if (falling)
+        {
+            currentJumpVal -= jumpIncr;
+
+            velocityForJumping.x = (stillJump ? 0f : playerRB.linearVelocityX);
+            velocityForJumping.y = currentJumpVal;
+
+            playerRB.linearVelocity = velocityForJumping;
+        }
+    }
+
 
                                     private const float staggerMovementSpeed = 3f;
                                     private Vector2 staggerMovement = new Vector2(0 , 0);
@@ -248,6 +262,7 @@ public class PlayerScript : StageEntityScript
                 //and abruptly cut it off. This second check fixed it.
                     {
                         falling = false;
+                        currentJumpVal = 0f;
                         objectAR.SetTrigger("Just Landed");
                     }
             }
