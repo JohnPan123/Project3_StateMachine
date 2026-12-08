@@ -29,7 +29,7 @@ public class SmasherScript : MonsterScript
 
     void Update()
     {
-        if (!dead) { UpdateAliveGameplayLogic(); }
+        if (!dead && !tookHit) { UpdateAliveGameplayLogic(); }
 
         SetState();
         StateEffects();
@@ -39,6 +39,9 @@ public class SmasherScript : MonsterScript
     {
         if (pauseAfterAttack)
             WaitAfterAttack();
+
+        else if (pauseAfterTookHit)
+            WaitAfterTookHit();
         
         else if (!attacking)
             MonsterDetectAttack();
@@ -48,7 +51,7 @@ public class SmasherScript : MonsterScript
     //--------------------------------------------------| MOVEMENT FUNCTIONS
     private void SmasherMove()
     {
-        if (!(pauseAfterAttack || doAttack))
+        if (!(pauseAfterAttack || doAttack || tookHit))
         {
             if (!attacking)
                 MonsterBaseMove();
@@ -132,10 +135,25 @@ public class SmasherScript : MonsterScript
             timeTrackerForAfterAttackWait = 0f;
         }
     }
+
+                                private bool pauseAfterTookHit = false;
+                                private float timeToWaitAfterTookHit = 1f;
+                                private float timeTrackerForAfterTookHitWait = 0f;
+    private void WaitAfterTookHit()
+    {
+        timeTrackerForAfterTookHitWait += Time.deltaTime;
+
+        if (timeTrackerForAfterTookHitWait >= timeToWaitAfterTookHit)
+        {
+            objectAR.speed = 1f;
+            pauseAfterTookHit = false;
+            timeTrackerForAfterTookHitWait = 0f;
+        }
+    }
     //--------------------------------------------------| MOVEMENT FUNCTIONS
     //--------------------------------------------------| ATTACKING FUNCTIONS
-                                
-                                private const float verticalViewRange = 2.7f;
+
+    private const float verticalViewRange = 2.7f;
                                 private const float verticalViewIncr = verticalViewRange / 5f;
                                 private const float horizontalViewRange = 3f;
                                 private Vector2 rayDirection = new Vector2(0, 0);
@@ -176,7 +194,8 @@ public class SmasherScript : MonsterScript
         else if (collisionObject.layer == LayerMask.NameToLayer("PlayerAttackHitBox"))
         {
             tookHit = true;
-            attacking = doAttack = false;
+            attacking = doAttack = pauseAfterAttack = false;
+            timeTrackerForAfterAttackWait = 0f;
         }
 
         else if (collisionObject.layer == PlayerScript.landingLayersDict["Ground Layer"] || collisionObject.layer == PlayerScript.landingLayersDict["Platform Layer"])
@@ -190,6 +209,12 @@ public class SmasherScript : MonsterScript
     {
         doAttack = attacking = false;
         pauseAfterAttack = true;
+    }
+
+    private void FinishedTakingHit()
+    {
+        tookHit = doAttack = attacking = false;
+        pauseAfterTookHit = true;
     }
     //--------------------------------------------------| ATTACKING FUNCTIONS
     //--------------------------------------------------| HEALTH FUNCTIONS

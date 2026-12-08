@@ -39,21 +39,8 @@ AnimationClip:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 0, y: 0, z: 0}
   m_ClipBindingConstant:
-    genericBindings:
-    - serializedVersion: 2
-      path: 0
-      attribute: 0
-      script: {fileID: 0}
-      typeID: 212
-      customType: 23
-      isPPtrCurve: 1
-      isIntCurve: 0
-      isSerializeReferenceCurve: 0
-    pptrCurveMapping:
-    - {fileID: -8833724226459622826, guid: 85a16b00316a9a34e8c6b75544b4c366, type: 3}
-    - {fileID: -3629898433957895343, guid: 85a16b00316a9a34e8c6b75544b4c366, type: 3}
-    - {fileID: 2090663806044273025, guid: 85a16b00316a9a34e8c6b75544b4c366, type: 3}
-    - {fileID: 7494038885861397476, guid: 85a16b00316a9a34e8c6b75544b4c366, type: 3}
+    genericBindings: []
+    pptrCurveMapping: []
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
@@ -80,7 +67,7 @@ AnimationClip:
   m_HasMotionFloatCurves: 0
   m_Events:
   - time: 0.41666666
-    functionName: FinishedDoingAttack
+    functionName: FinishedTakingHit
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
