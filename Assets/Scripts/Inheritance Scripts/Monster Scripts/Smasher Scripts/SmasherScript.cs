@@ -1,5 +1,3 @@
-using System.Runtime.CompilerServices;
-using UnityEditor.Animations;
 using UnityEngine;
 
 public class SmasherScript : MonsterScript
@@ -12,7 +10,8 @@ public class SmasherScript : MonsterScript
         Idle = 0,
         Move = 1,
         Death = 2,
-        Attack = 3
+        Attack = 3,
+        TookHit = 4
     }
     protected override void Start()
     {
@@ -100,7 +99,6 @@ public class SmasherScript : MonsterScript
                                 private bool attackAnimationTrigger = false;
                                 private float distanceToLanding = 0f;
                                 private float timeToLanding = 0f;
-                                [SerializeField] private float measuredPercentThatLooksGood = 1f;
     protected override void MonsterAttackMove()
     {
         timeTrackerForTeleport += Time.deltaTime;
@@ -110,7 +108,7 @@ public class SmasherScript : MonsterScript
             transform.position = player.transform.position + (Vector3.up * verticalOffset);
             distanceToLanding = Physics2D.Raycast(transform.position, Vector2.down, 10f, playerScript.landingLayersMask).distance;
             timeToLanding = distanceToLanding / descendingAttackSpeed;
-            objectAR.speed = Mathf.Abs(1 / timeToLanding) * measuredPercentThatLooksGood;
+            objectAR.speed = Mathf.Abs(1 / timeToLanding);
 
             doAttack = attackAnimationTrigger = true;
             timeTrackerForTeleport = 0f;
@@ -167,12 +165,19 @@ public class SmasherScript : MonsterScript
     }
 
                                 private GameObject collisionObject;
+                                private bool tookHit = false;
     private void OnTriggerEnter2D(Collider2D other)
     {
         collisionObject = other.gameObject;
 
         if (collisionObject.layer == PlayerScript.landingLayersDict["Player Layer"])
             playerScript.LoseHealth(5f);
+
+        else if (collisionObject.layer == LayerMask.NameToLayer("PlayerAttackHitBox"))
+        {
+            tookHit = true;
+            attacking = doAttack = false;
+        }
 
         else if (collisionObject.layer == PlayerScript.landingLayersDict["Ground Layer"] || collisionObject.layer == PlayerScript.landingLayersDict["Platform Layer"])
         {
@@ -219,15 +224,18 @@ public class SmasherScript : MonsterScript
         if (dead)
             smasherState = SmasherStates.Death;
 
+        else if (tookHit)
+            smasherState = SmasherStates.TookHit;
+
         else if (pauseAfterAttack)
             smasherState = SmasherStates.Idle;
 
         else if (doAttack)
             smasherState = SmasherStates.Attack;
-        
+
         else if (Mathf.Abs(smasherRB.linearVelocityX) > 0)
             smasherState = SmasherStates.Move;
-        
+
         else
             smasherState = SmasherStates.Idle;
     }
@@ -237,8 +245,11 @@ public class SmasherScript : MonsterScript
         if (smasherState == SmasherStates.Death)
             objectAR.SetTrigger("Dead");
 
+        else if (smasherState == SmasherStates.TookHit)
+            objectAR.SetTrigger("Struck");
+
         else if (smasherState == SmasherStates.Attack)
-        {                
+        {
             if (attackAnimationTrigger)
             {
                 objectAR.SetTrigger("Attack");
