@@ -17,7 +17,7 @@ public class PlayerScript : StageEntityScript
     public new const string ObjectName = "Player";
 
     [SerializeField] private List<BoxCollider2D> attackHitBoxes;
-    private Dictionary<string, int> landingLayersDict = new Dictionary<string , int>();
+    public static Dictionary<string, int> landingLayersDict = new Dictionary<string , int>();
     [SerializeField] private LayerMask landingLayersMask;
     
     private PlayerState playerState;
@@ -44,8 +44,6 @@ public class PlayerScript : StageEntityScript
 
         landingLayersDict.Add("Ground Layer" , LayerMask.NameToLayer("Ground"));
         landingLayersDict.Add("Platform Layer" , LayerMask.NameToLayer("Platform"));
-        landingLayersDict.Add("Island Layer", LayerMask.NameToLayer("Island"));
-        landingLayersDict.Add("Island Under Layer" , LayerMask.NameToLayer("IslandUnderPart"));
 
         playerRB = GetComponent<Rigidbody2D>();
 
@@ -251,8 +249,7 @@ public class PlayerScript : StageEntityScript
         onCollisionEnterGameObject = collision.gameObject;
 
         if (onCollisionEnterGameObject.layer == landingLayersDict["Ground Layer"] || 
-            onCollisionEnterGameObject.layer == landingLayersDict["Platform Layer"] ||
-            onCollisionEnterGameObject.layer == landingLayersDict["Island Layer"])
+            onCollisionEnterGameObject.layer == landingLayersDict["Platform Layer"])
             {
                 notOnGroundBecauseOfDash = false;
 
@@ -266,18 +263,12 @@ public class PlayerScript : StageEntityScript
                         objectAR.SetTrigger("Just Landed");
                     }
             }
-        
-        else if (onCollisionEnterGameObject.layer == landingLayersDict["Island Under Layer"])
-        {
-            if (playerRB.linearVelocityY < playerZeroSpeed)
-                currentJumpVal = 0f;
-        }
     }
     private void OnTriggerStay2D(Collider2D collision)
     {
         onCollisionEnterGameObject = collision.gameObject;
 
-        if (onCollisionEnterGameObject.CompareTag("MushroomHitBox"))
+        if (onCollisionEnterGameObject.CompareTag("MushroomHitBox") || onCollisionEnterGameObject.CompareTag("Smasher Hit Box"))
         {
             solidHitLanded = animationDamageTrigger = true;
             attacking = jumping = dashing = false;

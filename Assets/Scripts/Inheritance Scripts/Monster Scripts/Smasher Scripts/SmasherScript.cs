@@ -118,12 +118,12 @@ public class SmasherScript : MonsterScript
         }
     }
 
-                                private float descendingAttackSpeed = 1f;
+                                private float descendingAttackSpeed = -1f;
     private void ExecuteAttack()
     {
         if (doAttack)
         {
-            smasherRB.linearVelocityY = -descendingAttackSpeed;
+            smasherRB.linearVelocityY = descendingAttackSpeed;
         }
     }
 
@@ -133,8 +133,11 @@ public class SmasherScript : MonsterScript
         collisionObject = collision.gameObject;
 
         if (collisionObject.layer == (int)playerLayer)
-            Debug.Log("Need To Implement");
-        else 
+            player.GetComponent<PlayerScript>().LoseHealth(5f);
+        else if (collisionObject.layer == PlayerScript.landingLayersDict["Ground"] || collisionObject.layer == PlayerScript.landingLayersDict["Platform"])
+        {
+            smasherRB.linearVelocityY = -descendingAttackSpeed;
+        }
 
     }
     //--------------------------------------------------| ATTACKING FUNCTIONS

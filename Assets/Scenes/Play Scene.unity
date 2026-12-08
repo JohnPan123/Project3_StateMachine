@@ -7220,8 +7220,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7a3d918048ac074b90d479baa72af85, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerScript
-  objectAR: {fileID: 1958985507}
-  objectSR: {fileID: 1958985505}
   health: 0
   attackHitBoxes:
   - {fileID: 554644355}
@@ -8386,10 +8384,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2637093798019193534, guid: 7cf1216731a4b154f9a6406b38b2ce23, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1958985504}
     - target: {fileID: 5061744807713287120, guid: 7cf1216731a4b154f9a6406b38b2ce23, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.48

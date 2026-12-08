@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - MushroomHitBox
+  - Smasher Hit Box
   layers:
   - Default
   - TransparentFX

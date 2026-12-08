@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 6772154903275975210}
   m_Layer: 10
   m_Name: Smasher
-  m_TagString: Untagged
+  m_TagString: Smasher Hit Box
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -107,15 +107,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 663785bfe27aef04ea8e087d78686fbf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SmasherScript
-  objectAR: {fileID: 6772154903275975210}
-  objectSR: {fileID: 7459544851259317289}
   health: 3
   playerLayer:
     serializedVersion: 2
     m_Bits: 1
   attackCollider: {fileID: 1448708247572174919}
-  player: {fileID: 0}
   smasherRB: {fileID: 4166772688353658598}
+  landingLayers:
+    serializedVersion: 2
+    m_Bits: 0
   timeToChangeMove: 1
 --- !u!61 &1448708247572174919
 BoxCollider2D:
@@ -171,7 +171,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8849935253978026028}
-  m_BodyType: 0
+  m_BodyType: 1
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0

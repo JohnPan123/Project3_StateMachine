@@ -201,11 +201,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a3ed320eeba9b349a9eefd66ef54702, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MushroomScript
+  objectAR: {fileID: 0}
+  objectSR: {fileID: -8531080555794777208}
+  health: 0
   playerLayer:
     serializedVersion: 2
     m_Bits: 1
   attackCollider: {fileID: 8357291425209901478}
-  monsterHealth: 3
   playerAttackTriggerColliderLayer: 12
   attackLanderHB: {fileID: 4979406862346248941}
   distanceToChangeMove: 3.25
