@@ -197,8 +197,8 @@ public class SmasherScript : MonsterScript
         else if (collisionObject.layer == LayerMask.NameToLayer("PlayerAttackHitBox"))
         {
             tookHit = true;
-            attacking = doAttack = pauseAfterAttack = false;
-            timeTrackerForAfterAttackWait = 0f;
+            attacking = doAttack = pauseAfterAttack = pauseAfterTookHit = false;
+            timeTrackerForAfterAttackWait = timeTrackerForAfterTookHitWait = 0f;
         }
 
         else if (collisionObject.layer == PlayerScript.landingLayersDict["Ground Layer"] || collisionObject.layer == PlayerScript.landingLayersDict["Platform Layer"])
