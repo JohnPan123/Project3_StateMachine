@@ -1,46 +1,34 @@
 fileFormatVersion: 2
-guid: b425b49d57e79f14eaf9740ce081738b
+guid: 83bca7d6e21aa77409570beef36591bd
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1890507418278108074
-    second: NightBorne Attack_0
+      213: 2701403019055540331
+    second: NightBorne Idle_0
   - first:
-      213: -7620318714872445099
-    second: NightBorne Attack_1
+      213: 5580697683771987600
+    second: NightBorne Idle_1
   - first:
-      213: 42314203651600493
-    second: NightBorne Attack_2
+      213: 3828007857899209267
+    second: NightBorne Idle_2
   - first:
-      213: -8008055111982240257
-    second: NightBorne Attack_3
+      213: -8135525683444514180
+    second: NightBorne Idle_3
   - first:
-      213: -614651893845366943
-    second: NightBorne Attack_4
+      213: 2838270734779461978
+    second: NightBorne Idle_4
   - first:
-      213: -6670602366855072822
-    second: NightBorne Attack_5
+      213: -6533337875754585124
+    second: NightBorne Idle_5
   - first:
-      213: 1986115928365581644
-    second: NightBorne Attack_6
+      213: -821077570433274479
+    second: NightBorne Idle_6
   - first:
-      213: -7503055197990692515
-    second: NightBorne Attack_7
+      213: -7688513392609749580
+    second: NightBorne Idle_7
   - first:
-      213: -2122693596221380326
-    second: NightBorne Attack_8
-  - first:
-      213: 6484808193035256518
-    second: NightBorne Attack_9
-  - first:
-      213: -5752153997362399645
-    second: NightBorne Attack_10
-  - first:
-      213: -2417590252666201388
-    second: NightBorne Attack_11
-  - first:
-      213: -2871142024745566477
-    second: NightBorne Attack_12
+      213: -1732571882336889590
+    second: NightBorne Idle_8
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -149,287 +137,199 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: NightBorne Attack_0
+      name: NightBorne Idle_0
       rect:
         serializedVersion: 2
-        x: 18
-        y: 15
-        width: 37
-        height: 31
+        x: 0
+        y: 0
+        width: 80
+        height: 80
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: aab15b70b7e6c3a10800000000000000
-      internalID: 1890507418278108074
+      spriteID: b6829f1bbbf4d7520800000000000000
+      internalID: 2701403019055540331
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NightBorne Attack_1
+      name: NightBorne Idle_1
       rect:
         serializedVersion: 2
-        x: 100
-        y: 15
-        width: 34
-        height: 32
+        x: 80
+        y: 0
+        width: 80
+        height: 80
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 55744c4c0803f3690800000000000000
-      internalID: -7620318714872445099
+      spriteID: 0961310c9fe927d40800000000000000
+      internalID: 5580697683771987600
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NightBorne Attack_2
+      name: NightBorne Idle_2
       rect:
         serializedVersion: 2
-        x: 187
-        y: 15
-        width: 26
-        height: 48
+        x: 160
+        y: 0
+        width: 80
+        height: 80
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d607b954b84569000800000000000000
-      internalID: 42314203651600493
+      spriteID: 3328c777dd0df1530800000000000000
+      internalID: 3828007857899209267
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NightBorne Attack_3
+      name: NightBorne Idle_3
       rect:
         serializedVersion: 2
-        x: 267
-        y: 15
-        width: 25
-        height: 48
+        x: 240
+        y: 0
+        width: 80
+        height: 80
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ffd2c8cdd4cadd090800000000000000
-      internalID: -8008055111982240257
+      spriteID: c720939ae7ec81f80800000000000000
+      internalID: -8135525683444514180
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NightBorne Attack_4
+      name: NightBorne Idle_4
       rect:
         serializedVersion: 2
-        x: 284
-        y: 27
-        width: 9
-        height: 9
+        x: 320
+        y: 0
+        width: 80
+        height: 80
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 16763deeb515877f0800000000000000
-      internalID: -614651893845366943
+      spriteID: a51baea0230936720800000000000000
+      internalID: 2838270734779461978
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NightBorne Attack_5
+      name: NightBorne Idle_5
       rect:
         serializedVersion: 2
-        x: 344
-        y: 15
-        width: 28
-        height: 48
+        x: 400
+        y: 0
+        width: 80
+        height: 80
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ac339bd5d724d63a0800000000000000
-      internalID: -6670602366855072822
+      spriteID: cd3fa0e21dbe455a0800000000000000
+      internalID: -6533337875754585124
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NightBorne Attack_6
+      name: NightBorne Idle_6
       rect:
         serializedVersion: 2
-        x: 423
-        y: 15
-        width: 29
-        height: 49
+        x: 480
+        y: 0
+        width: 80
+        height: 80
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c45c9f8f9e9109b10800000000000000
-      internalID: 1986115928365581644
+      spriteID: 19da849cc42fa94f0800000000000000
+      internalID: -821077570433274479
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NightBorne Attack_7
+      name: NightBorne Idle_7
       rect:
         serializedVersion: 2
-        x: 503
-        y: 15
-        width: 29
-        height: 48
+        x: 560
+        y: 0
+        width: 80
+        height: 80
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d59dd91ec0bcfd790800000000000000
-      internalID: -7503055197990692515
+      spriteID: 4b599ae0ec9ec4590800000000000000
+      internalID: -7688513392609749580
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NightBorne Attack_8
+      name: NightBorne Idle_8
       rect:
         serializedVersion: 2
-        x: 583
-        y: 15
-        width: 29
-        height: 48
+        x: 640
+        y: 0
+        width: 80
+        height: 80
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a196a36bb6daa82e0800000000000000
-      internalID: -2122693596221380326
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: NightBorne Attack_9
-      rect:
-        serializedVersion: 2
-        x: 663
-        y: 15
-        width: 29
-        height: 48
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6c2c86e81baaef950800000000000000
-      internalID: 6484808193035256518
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: NightBorne Attack_10
-      rect:
-        serializedVersion: 2
-        x: 744
-        y: 9
-        width: 56
-        height: 63
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 366fed56a6e3c20b0800000000000000
-      internalID: -5752153997362399645
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: NightBorne Attack_11
-      rect:
-        serializedVersion: 2
-        x: 822
-        y: 12
-        width: 48
-        height: 35
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4da5261697ef27ed0800000000000000
-      internalID: -2417590252666201388
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: NightBorne Attack_12
-      rect:
-        serializedVersion: 2
-        x: 900
-        y: 15
-        width: 35
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3fe385b5a87a728d0800000000000000
-      internalID: -2871142024745566477
+      spriteID: a05da757d0ba4f7e0800000000000000
+      internalID: -1732571882336889590
       vertices: []
       indices: 
       edges: []
@@ -438,7 +338,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5c340d63ec715684185653098e96f85e
     internalID: 0
     vertices: []
     indices: 
@@ -446,21 +346,19 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":23.0,"y":1.0},"gridSpriteSize":{"x":80.0,"y":80.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      NightBorne Attack_0: 1890507418278108074
-      NightBorne Attack_1: -7620318714872445099
-      NightBorne Attack_10: -5752153997362399645
-      NightBorne Attack_11: -2417590252666201388
-      NightBorne Attack_12: -2871142024745566477
-      NightBorne Attack_2: 42314203651600493
-      NightBorne Attack_3: -8008055111982240257
-      NightBorne Attack_4: -614651893845366943
-      NightBorne Attack_5: -6670602366855072822
-      NightBorne Attack_6: 1986115928365581644
-      NightBorne Attack_7: -7503055197990692515
-      NightBorne Attack_8: -2122693596221380326
-      NightBorne Attack_9: 6484808193035256518
+      NightBorne Idle_0: 2701403019055540331
+      NightBorne Idle_1: 5580697683771987600
+      NightBorne Idle_2: 3828007857899209267
+      NightBorne Idle_3: -8135525683444514180
+      NightBorne Idle_4: 2838270734779461978
+      NightBorne Idle_5: -6533337875754585124
+      NightBorne Idle_6: -821077570433274479
+      NightBorne Idle_7: -7688513392609749580
+      NightBorne Idle_8: -1732571882336889590
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
