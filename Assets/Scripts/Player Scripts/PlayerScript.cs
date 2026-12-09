@@ -17,7 +17,7 @@ public class PlayerScript : StageEntityScript
     public new const string ObjectName = "Player";
 
     [SerializeField] private List<BoxCollider2D> attackHitBoxes;
-    public static Dictionary<string, int> landingLayersDict = new Dictionary<string , int>();
+    private static Dictionary<string, int> landingLayersDict = new Dictionary<string , int>();
     public LayerMask landingLayersMask;
     
     private PlayerState playerState;
@@ -45,8 +45,6 @@ public class PlayerScript : StageEntityScript
 
         landingLayersDict.Add("Ground Layer" , LayerMask.NameToLayer("Ground"));
         landingLayersDict.Add("Platform Layer" , LayerMask.NameToLayer("Platform"));
-        landingLayersDict.Add("Player Layer", LayerMask.NameToLayer("Default"));
-
 
         playerRB = GetComponent<Rigidbody2D>();
 
@@ -277,6 +275,9 @@ public class PlayerScript : StageEntityScript
         {
             solidHitLanded = animationDamageTrigger = true;
             attacking = jumping = dashing = false;
+
+            foreach (Collider2D hitBox in attackHitBoxes)
+                hitBox.enabled = false;
 
             if (onCollisionEnterGameObject.GetComponent<ALHBMushroomScript>() != null)
                 colliderXPosition = onCollisionEnterGameObject.GetComponent<ALHBMushroomScript>().GetParent.transform.position.x;

@@ -182,26 +182,35 @@ public class SmasherScript : MonsterScript
                                 private float descendingAttackSpeed = -7f;
     private void ExecuteAttack()
     {
-        if (doAttack) { smasherRB.linearVelocityY = descendingAttackSpeed; }
+        if (doAttack) 
+        {
+            smasherRB.linearVelocityY = descendingAttackSpeed;
+            attackCollider.excludeLayers = LayerMask.GetMask();
+        }
     }
 
                                 private GameObject collisionObject;
                                 private bool tookHit = false;
+                                private const float hitSpeed = 1f;
     private void OnTriggerEnter2D(Collider2D other)
     {
         collisionObject = other.gameObject;
 
-        if (collisionObject.layer == PlayerScript.landingLayersDict["Player Layer"])
+        if (collisionObject.layer == LayerMask.NameToLayer("Default"))
+        {
             playerScript.LoseHealth(5f);
+            Debug.Log(true);
+        }
 
         else if (collisionObject.layer == LayerMask.NameToLayer("PlayerAttackHitBox"))
         {
             tookHit = true;
+            smasherRB.linearVelocityX = (objectSR.flipX ? hitSpeed : -hitSpeed);
             attacking = doAttack = pauseAfterAttack = pauseAfterTookHit = false;
             timeTrackerForAfterAttackWait = timeTrackerForAfterTookHitWait = 0f;
         }
 
-        else if (collisionObject.layer == PlayerScript.landingLayersDict["Ground Layer"] || collisionObject.layer == PlayerScript.landingLayersDict["Platform Layer"])
+        else if (collisionObject.layer == LayerMask.NameToLayer("Ground") || collisionObject.layer == LayerMask.NameToLayer("Platform"))
         {
             smasherRB.linearVelocityY = 0f;
             FinishedDoingAttack();
@@ -212,28 +221,30 @@ public class SmasherScript : MonsterScript
     {
         doAttack = attacking = false;
         pauseAfterAttack = true;
+        attackCollider.excludeLayers = playerLayer;
+
     }
 
     private void FinishedTakingHit()
     {
         tookHit = doAttack = attacking = false;
+        smasherRB.linearVelocityX = 0f;
         pauseAfterTookHit = true;
     }
     //--------------------------------------------------| ATTACKING FUNCTIONS
     //--------------------------------------------------| HEALTH FUNCTIONS
                                 private bool dead = false;
-                                private Vector2 deathSpriteOffset = new Vector2(0.7f, 0);
+                                private const float deathSpeed = 2f;
     public override void LoseHealth(float healthLost)
     {
         health -= healthLost;
 
         if (health <= 0)
         {
-            if (movePhase == 1)
-                transform.Translate(deathSpriteOffset);
-
-            else if (movePhase == 3)
-                transform.Translate(-deathSpriteOffset);
+            if (objectSR.flipX)
+                smasherRB.linearVelocityX = deathSpeed;
+            else
+                smasherRB.linearVelocityX = deathSpeed;
 
             attackCollider.enabled = false;
             dead = true;
