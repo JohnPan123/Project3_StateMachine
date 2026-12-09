@@ -8385,6 +8385,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1448708247572174919, guid: 7cf1216731a4b154f9a6406b38b2ce23, type: 3}
+      propertyPath: m_Size.x
+      value: 0.37
+      objectReference: {fileID: 0}
+    - target: {fileID: 1448708247572174919, guid: 7cf1216731a4b154f9a6406b38b2ce23, type: 3}
       propertyPath: m_Offset.y
       value: 0.07
       objectReference: {fileID: 0}

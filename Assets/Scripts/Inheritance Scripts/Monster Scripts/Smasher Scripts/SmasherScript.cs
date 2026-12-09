@@ -23,7 +23,9 @@ public class SmasherScript : MonsterScript
 
     private void FixedUpdate()
     {
-        SmasherMove();
+        if (!(pauseAfterAttack || pauseAfterTookHit || doAttack || tookHit))
+            SmasherMove();
+        
         ExecuteAttack();
     }
 
@@ -51,7 +53,7 @@ public class SmasherScript : MonsterScript
     //--------------------------------------------------| MOVEMENT FUNCTIONS
     private void SmasherMove()
     {
-        if (!(pauseAfterAttack || doAttack || tookHit))
+       
         {
             if (!attacking)
                 MonsterBaseMove();
@@ -111,6 +113,7 @@ public class SmasherScript : MonsterScript
             transform.position = player.transform.position + (Vector3.up * verticalOffset);
             distanceToLanding = Physics2D.Raycast(transform.position, Vector2.down, 10f, playerScript.landingLayersMask).distance;
             timeToLanding = distanceToLanding / descendingAttackSpeed;
+            
             objectAR.speed = Mathf.Abs(1 / timeToLanding);
 
             doAttack = attackAnimationTrigger = true;
