@@ -21,6 +21,8 @@ public class MushroomScript : MonsterScript
 
         mushroomRB = GetComponent<Rigidbody2D>();
         mushroomState = MushroomStates.Idle;
+
+        afterAttackAndFlinchingIdle = new Vector2(0 , mushroomRB.linearVelocityY);
     }
 
     private void FixedUpdate()
@@ -199,6 +201,7 @@ public class MushroomScript : MonsterScript
     }
 
                                     private const float idleAfterAttackTime = 1.3f;
+                                    private Vector2 afterAttackAndFlinchingIdle;
     private void AfterAttackIdle()
     {
         afterAttackIdleTimeTracker += Time.deltaTime;
@@ -209,7 +212,7 @@ public class MushroomScript : MonsterScript
             idleAfterAttackBool = false;
         }
 
-        mushroomRB.linearVelocity = Vector2.zero;
+        mushroomRB.linearVelocity = afterAttackAndFlinchingIdle;
     }
     //--------------------------------------------------| ATTACK FUNCTIONS
     //--------------------------------------------------| RECEIVE ATTACK FUNCTIONS
@@ -234,7 +237,7 @@ public class MushroomScript : MonsterScript
             idleAfterFlinchingBool = attackMove = false;
         }
 
-        mushroomRB.linearVelocity = Vector2.zero;
+        mushroomRB.linearVelocity = afterAttackAndFlinchingIdle;
     }
     private bool flinching, needToRegisterReceivedHitTriggerForAnimator = false;
     private void OnTriggerEnter2D(Collider2D collision)

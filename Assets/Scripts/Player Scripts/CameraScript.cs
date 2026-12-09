@@ -2,6 +2,11 @@ using UnityEngine;
 
 public class CameraScript : GenericScript
 {
+    private void Awake()
+    {
+        QualitySettings.vSyncCount = 1;
+    }
+
     [SerializeField] private GameObject player;
     [SerializeField] private Vector3 nextPosition = new Vector2();
 
