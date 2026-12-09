@@ -3,6 +3,16 @@ using UnityEngine;
 public class NightborneScript : MonsterScript
 {
     private Rigidbody2D nightborneRB;
+    private NightborneStates nightborneStates;
+
+    private enum NightborneStates
+    {
+        Idle = 0,
+        Run = 1,
+        Attack = 2,
+        Tookhit = 3,
+        Death = 4
+    }
     protected override void Start()
     {
         base.Start();
