@@ -3866,7 +3866,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4636895438809930191, guid: a485e0ff7639ca342acdbbc658da4265, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 5.179391
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 4636895438809930191, guid: a485e0ff7639ca342acdbbc658da4265, type: 3}
       propertyPath: m_LocalPosition.y
@@ -6217,7 +6217,7 @@ Transform:
   m_GameObject: {fileID: 1665472157}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 50.65, y: 7.89, z: 0}
+  m_LocalPosition: {x: 45.8, y: 7, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6269,11 +6269,10 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 0.2466774, y: 3.932714}
-      - {x: 0.14528745, y: -0.40360507}
-      - {x: -3.9042182, y: -3.5224633}
-      - {x: 1.3278176, y: -1.3297794}
-      - {x: 1.2525473, y: 0.4734683}
+    - - {x: -0.09629732, y: -0.40360507}
+      - {x: -3.0183997, y: -1.0797381}
+      - {x: 0.57620776, y: -0.8734462}
+      - {x: 0.4204092, y: 4.2315063}
   m_UseDelaunayMesh: 1
 --- !u!114 &1665472160
 MonoBehaviour:
