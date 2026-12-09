@@ -133,7 +133,6 @@ public class SmasherScript : MonsterScript
 
         if (timeTrackerForAfterAttackWait >= timeToWaitAfterAttack)
         {
-            objectAR.speed = 1f;
             pauseAfterAttack = false;
             timeTrackerForAfterAttackWait = 0f;
         }
@@ -148,7 +147,6 @@ public class SmasherScript : MonsterScript
 
         if (timeTrackerForAfterTookHitWait >= timeToWaitAfterTookHit)
         {
-            objectAR.speed = 1f;
             pauseAfterTookHit = false;
             timeTrackerForAfterTookHitWait = 0f;
         }
@@ -191,7 +189,8 @@ public class SmasherScript : MonsterScript
 
                                 private GameObject collisionObject;
                                 private bool tookHit = false;
-                                private const float hitSpeed = 1f;
+                                private bool tookHitAnimationTrigger = false;
+                                private const float hitSpeed = 3f;
     private void OnTriggerEnter2D(Collider2D other)
     {
         collisionObject = other.gameObject;
@@ -201,15 +200,27 @@ public class SmasherScript : MonsterScript
 
         else if (collisionObject.layer == LayerMask.NameToLayer("PlayerAttackHitBox"))
         {
-            tookHit = true;
-            smasherRB.linearVelocityX = (objectSR.flipX ? hitSpeed : -hitSpeed);
+            tookHit = tookHitAnimationTrigger = true;
             attacking = doAttack = pauseAfterAttack = pauseAfterTookHit = false;
             timeTrackerForAfterAttackWait = timeTrackerForAfterTookHitWait = 0f;
+            objectAR.speed = 1;
+
+            if (player.transform.position.x >= transform.position.x)
+            {
+                smasherRB.linearVelocityX = -hitSpeed;
+                objectSR.flipX = true;
+            }
+            else
+            {
+                smasherRB.linearVelocityX = hitSpeed;
+                objectSR.flipX = false;
+            }
         }
 
-        else if (doAttack && (collisionObject.layer == LayerMask.NameToLayer("Ground") || collisionObject.layer == LayerMask.NameToLayer("Platform")))
+        else if ((smasherRB.linearVelocityY < 0) && (collisionObject.layer == LayerMask.NameToLayer("Ground") || collisionObject.layer == LayerMask.NameToLayer("Platform")))
         {
             smasherRB.linearVelocityY = 0f;
+            objectAR.speed = 1;
             FinishedDoingAttack();
         }
     }
@@ -237,10 +248,7 @@ public class SmasherScript : MonsterScript
 
         if (health <= 0)
         {
-            if (objectSR.flipX)
-                smasherRB.linearVelocityX = deathSpeed;
-            else
-                smasherRB.linearVelocityX = deathSpeed;
+            objectSR.flipX = (player.transform.position.x >= transform.position.x) ? true : false;
 
             attackCollider.enabled = false;
             dead = true;
@@ -281,7 +289,13 @@ public class SmasherScript : MonsterScript
             objectAR.SetTrigger("Dead");
 
         else if (smasherState == SmasherStates.TookHit)
-            objectAR.SetTrigger("Struck");
+        {
+            if (tookHitAnimationTrigger)
+            {
+                objectAR.SetTrigger("Struck");
+                tookHitAnimationTrigger = false;
+            }
+        }
 
         else if (smasherState == SmasherStates.Attack)
         {

@@ -271,13 +271,14 @@ public class PlayerScript : StageEntityScript
     {
         onCollisionEnterGameObject = collision.gameObject;
 
-        if (onCollisionEnterGameObject.CompareTag("MushroomHitBox") || onCollisionEnterGameObject.CompareTag("Smasher Hit Box"))
+        if (onCollisionEnterGameObject.CompareTag("MushroomHitBox") || onCollisionEnterGameObject.CompareTag("SmasherHitBox"))
         {
             solidHitLanded = animationDamageTrigger = true;
             attacking = jumping = dashing = false;
 
             foreach (Collider2D hitBox in attackHitBoxes)
                 hitBox.enabled = false;
+
 
             if (onCollisionEnterGameObject.GetComponent<ALHBMushroomScript>() != null)
                 colliderXPosition = onCollisionEnterGameObject.GetComponent<ALHBMushroomScript>().GetParent.transform.position.x;
