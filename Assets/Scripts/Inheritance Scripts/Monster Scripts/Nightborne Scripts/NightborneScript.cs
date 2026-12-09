@@ -78,7 +78,7 @@ public class NightborneScript : MonsterScript
     //--------------------------------------------------| ATTACKING FUNCTIONS
                                 private const float verticalViewRange = 0.3f;
                                 private const float horizontalViewRange = 3f;
-                                private Vector3 mushroomHeightOffset = new Vector3(0, 0.3f, 0);
+                                private Vector3 heightOffset = new Vector3(0, 0.3f, 0);
                                 private Vector2 rayDirection = new Vector2(0, 0);
                                 private bool attackMove = false;
     protected override void MonsterDetectAttack()
@@ -88,10 +88,9 @@ public class NightborneScript : MonsterScript
             rayDirection.x = (objectSR.flipX ? -1 : 1) * horizontalViewRange;
             rayDirection.y = verticalComponenet;
 
-            Debug.DrawLine(transform.position - mushroomHeightOffset, transform.position - mushroomHeightOffset + (Vector3)rayDirection, Color.red);
+            Debug.DrawLine(transform.position - heightOffset, transform.position - heightOffset + (Vector3)rayDirection, Color.red);
 
-            if (Physics2D.Raycast(transform.position - mushroomHeightOffset,
-                rayDirection, rayDirection.magnitude, playerLayer))
+            if (Physics2D.Raycast(transform.position - heightOffset, rayDirection, rayDirection.magnitude, playerLayer))
             {
                 attackMove = true;
                 break;
@@ -114,13 +113,19 @@ public class NightborneScript : MonsterScript
 
     //--------------------------------------------------| STATE SETTING FUNCTIONS
     protected override void SetState() 
-    { 
-    
+    {
+        if (Mathf.Abs(nightborneRB.linearVelocityX) > 0)
+            nightborneState = NightborneStates.Run;
+        else
+            nightborneState = NightborneStates.Idle;
     }
 
     protected override void StateEffects()
-    { 
-    
+    {
+        if (nightborneState == NightborneStates.Run)
+            ;
+        else if (nightborneState == NightborneStates.Idle)
+            ;
     }
     //--------------------------------------------------| STATE SETTING FUNCTIONS
 }
