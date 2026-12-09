@@ -4998,6 +4998,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Nightborne Two
       objectReference: {fileID: 0}
+    - target: {fileID: 5930949182415737764, guid: fc1f024f2c784584581da2c767f9fbb7, type: 3}
+      propertyPath: tempTeleportBlock
+      value: 
+      objectReference: {fileID: 1640821706}
     - target: {fileID: 7374285581702311299, guid: fc1f024f2c784584581da2c767f9fbb7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 52.14715
@@ -5160,6 +5164,10 @@ PrefabInstance:
       propertyPath: timeToChangeMove
       value: 2.3
       objectReference: {fileID: 0}
+    - target: {fileID: 5930949182415737764, guid: fc1f024f2c784584581da2c767f9fbb7, type: 3}
+      propertyPath: tempTeleportBlock
+      value: 
+      objectReference: {fileID: 1640821706}
     - target: {fileID: 7374285581702311299, guid: fc1f024f2c784584581da2c767f9fbb7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 42.69
