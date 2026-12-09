@@ -23,12 +23,12 @@ public class NightborneScript : MonsterScript
     }
     private void FixedUpdate()
     {
-        if (!doAttack)
+        if (!doAttack && !dead)
             NightborneMove();
     }
     void Update()
     {
-        if (!attackMove)
+        if (!attackMove && !dead)
             MonsterDetectAttack();
 
         DirectionSetting();
@@ -43,6 +43,7 @@ public class NightborneScript : MonsterScript
         else
             MonsterBaseMove();
     }
+
                                 private const float smasherSpeed = 3.5f;
                                 [SerializeField] private float timeToChangeMove = 1f;
                                 private float timeTillMoveChange = 0f;
@@ -78,7 +79,7 @@ public class NightborneScript : MonsterScript
         }
     }
                                 
-                                private const float horizontalOffset = 1.3f;
+                                private const float horizontalOffset = 1f;
                                 private float timeToTeleport = 2f;
                                 private float timeTrackerForTeleport = 0f;
                                 private bool doAttack = false;
@@ -90,7 +91,8 @@ public class NightborneScript : MonsterScript
 
         if (timeTrackerForTeleport >= timeToTeleport)
         {
-            transform.position = player.transform.position + (Vector3.right * horizontalOffset);
+            transform.position = player.transform.position + (horizontalOffset * -Vector3.right);
+            objectSR.flipX = false;
 
             doAttack = attackAnimationTrigger = true;
             timeTrackerForTeleport = 0f;
@@ -98,7 +100,7 @@ public class NightborneScript : MonsterScript
     }
     //--------------------------------------------------| MOVEMENT FUNCTIONS
     //--------------------------------------------------| ATTACKING FUNCTIONS
-    private const float verticalViewRange = 0.3f;
+                                private const float verticalViewRange = 0.3f;
                                 private const float horizontalViewRange = 3f;
                                 private Vector3 heightOffset = new Vector3(0, 0.3f, 0);
                                 private Vector2 rayDirection = new Vector2(0, 0);
@@ -115,6 +117,7 @@ public class NightborneScript : MonsterScript
             if (Physics2D.Raycast(transform.position - heightOffset, rayDirection, rayDirection.magnitude, playerLayer))
             {
                 transform.position = tempTeleportBlock.transform.position + (Vector3.up * 2f);
+                nightborneRB.gravityScale = 0f;
                 nightborneRB.linearVelocityX = 0f;
                 attackMove = true;
                 break;
@@ -122,18 +125,51 @@ public class NightborneScript : MonsterScript
         }
     }
 
+    private void FinishedAttackOrTakingHit()
+    {
+        transform.position = tempTeleportBlock.transform.position + (Vector3.up * 2f);
+        nightborneRB.linearVelocityX = 0f;
+        doAttack = attackAnimationTrigger = tookHit = false;
+        timeToTeleport = 7f * Random.Range(0.1f , 1f);
+    }
     //--------------------------------------------------| ATTACKING FUNCTIONS
     //--------------------------------------------------| HEALTH FUNCTIONS
+                                
+                                private bool dead = false;
+                                private const float deathSpeed = 2f;
     public override void LoseHealth(float healthLost) 
     { 
-    
+        health -= healthLost;
+
+        if (health <= 0)
+        {
+            objectSR.flipX = (player.transform.position.x >= transform.position.x) ? true : false;
+
+            attackCollider.enabled = false;
+            dead = true;
+        }
+    }
+
+                                private GameObject collidedWith;
+                                private bool tookHit = false;
+                                private bool tookHitAnimationTrigger;
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        collidedWith = other.gameObject;
+
+        if (collidedWith.layer == LayerMask.NameToLayer("PlayerAttackHitBox"))
+            tookHit = tookHitAnimationTrigger = true;
     }
     //--------------------------------------------------| HEALTH FUNCTIONS
 
     //--------------------------------------------------| STATE SETTING FUNCTIONS
     protected override void SetState() 
     {
-        if (doAttack)
+        if (dead)
+            nightborneState = NightborneStates.Death;
+        else if (tookHit)
+            nightborneState = NightborneStates.Tookhit;
+        else if (doAttack)
             nightborneState = NightborneStates.Attack;
         else if (Mathf.Abs(nightborneRB.linearVelocityX) > 0)
             nightborneState = NightborneStates.Run;
@@ -143,7 +179,21 @@ public class NightborneScript : MonsterScript
 
     protected override void StateEffects()
     {
-        if (nightborneState == NightborneStates.Attack)
+        if (nightborneState == NightborneStates.Death)
+            objectAR.SetTrigger("Death");
+
+        else if (nightborneState == NightborneStates.Tookhit)
+        {
+            if (tookHitAnimationTrigger)
+            {
+                objectAR.SetTrigger("TookHit");
+                tookHitAnimationTrigger = false;
+                timeTrackerForTeleport = 0f;
+            }
+
+        }
+
+        else if (nightborneState == NightborneStates.Attack)
         {
             if (attackAnimationTrigger)
             {
@@ -151,8 +201,10 @@ public class NightborneScript : MonsterScript
                 attackAnimationTrigger = false;
             }
         }
+
         else if (nightborneState == NightborneStates.Run)
             objectAR.SetTrigger("Run");
+
         else if (nightborneState == NightborneStates.Idle)
             objectAR.SetTrigger("Idle");
     }

@@ -240,6 +240,7 @@ public class SmasherScript : MonsterScript
     }
     //--------------------------------------------------| ATTACKING FUNCTIONS
     //--------------------------------------------------| HEALTH FUNCTIONS
+                                
                                 private bool dead = false;
                                 private const float deathSpeed = 2f;
     public override void LoseHealth(float healthLost)

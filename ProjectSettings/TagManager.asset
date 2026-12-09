@@ -6,6 +6,7 @@ TagManager:
   tags:
   - MushroomHitBox
   - SmasherHitBox
+  - NightborneHitBox
   layers:
   - Default
   - TransparentFX

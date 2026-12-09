@@ -4513,6 +4513,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5d3b13d8a3944943be0cc2bf785aec2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LakeEndScript
+--- !u!1 &1159803934
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1159803935}
+  m_Layer: 0
+  m_Name: Smashers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1159803935
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1159803934}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.43283, y: 0.88678, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1160825181
 GameObject:
   m_ObjectHideFlags: 0
@@ -6883,6 +6914,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1814773784}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1884554070
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1884554071}
+  m_Layer: 0
+  m_Name: Nightbornes
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1884554071
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1884554070}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.43283, y: 0.88678, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1887464004
 GameObject:
   m_ObjectHideFlags: 0
@@ -8749,46 +8811,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Nightborne
       objectReference: {fileID: 0}
-    - target: {fileID: 5204489211800318029, guid: fc1f024f2c784584581da2c767f9fbb7, type: 3}
-      propertyPath: m_Constraints
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 5204489211800318029, guid: fc1f024f2c784584581da2c767f9fbb7, type: 3}
-      propertyPath: m_GravityScale
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 5710889630501868712, guid: fc1f024f2c784584581da2c767f9fbb7, type: 3}
-      propertyPath: m_FlipX
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 5930949182415737764, guid: fc1f024f2c784584581da2c767f9fbb7, type: 3}
       propertyPath: tempTeleportBlock
       value: 
       objectReference: {fileID: 1640821706}
-    - target: {fileID: 6408965757298267140, guid: fc1f024f2c784584581da2c767f9fbb7, type: 3}
-      propertyPath: m_Size.x
-      value: 0.30185848
-      objectReference: {fileID: 0}
-    - target: {fileID: 6408965757298267140, guid: fc1f024f2c784584581da2c767f9fbb7, type: 3}
-      propertyPath: m_Size.y
-      value: 0.25232977
-      objectReference: {fileID: 0}
-    - target: {fileID: 6408965757298267140, guid: fc1f024f2c784584581da2c767f9fbb7, type: 3}
-      propertyPath: m_Offset.x
-      value: 0.0017932355
-      objectReference: {fileID: 0}
-    - target: {fileID: 6408965757298267140, guid: fc1f024f2c784584581da2c767f9fbb7, type: 3}
-      propertyPath: m_Offset.y
-      value: -0.06082469
-      objectReference: {fileID: 0}
-    - target: {fileID: 7374285581702311299, guid: fc1f024f2c784584581da2c767f9fbb7, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 7374285581702311299, guid: fc1f024f2c784584581da2c767f9fbb7, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 4
-      objectReference: {fileID: 0}
     - target: {fileID: 7374285581702311299, guid: fc1f024f2c784584581da2c767f9fbb7, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.64
@@ -8938,6 +8964,8 @@ SceneRoots:
   - {fileID: 279041278}
   - {fileID: 1099322113}
   - {fileID: 2084961847}
+  - {fileID: 1159803935}
+  - {fileID: 1884554071}
   - {fileID: 661689458}
   - {fileID: 300590032}
   - {fileID: 4553758643544344452}

@@ -266,12 +266,13 @@ public class PlayerScript : StageEntityScript
             }
     }
 
-    private float colliderXPosition = 0;
+                                private float colliderXPosition = 0;
+                                private bool directionChoice = false;
     private void OnTriggerEnter2D(Collider2D collision)
     {
         onCollisionEnterGameObject = collision.gameObject;
 
-        if (onCollisionEnterGameObject.CompareTag("MushroomHitBox") || onCollisionEnterGameObject.CompareTag("SmasherHitBox"))
+        if (onCollisionEnterGameObject.CompareTag("MushroomHitBox") || onCollisionEnterGameObject.CompareTag("SmasherHitBox") || onCollisionEnterGameObject.CompareTag("NightborneHitBox"))
         {
             solidHitLanded = animationDamageTrigger = true;
             attacking = jumping = dashing = false;
@@ -283,12 +284,21 @@ public class PlayerScript : StageEntityScript
             if (onCollisionEnterGameObject.GetComponent<ALHBMushroomScript>() != null)
                 colliderXPosition = onCollisionEnterGameObject.GetComponent<ALHBMushroomScript>().GetParent.transform.position.x;
 
+            //This does not reach for the attack collider script of the object because there is none; the monster hit box is the attack hit box here.
             else if (onCollisionEnterGameObject.GetComponent<SmasherScript>() != null)
                 colliderXPosition = onCollisionEnterGameObject.transform.position.x;
 
+            else if (onCollisionEnterGameObject.GetComponent<NightborneHitBoxScript>() != null)
+                colliderXPosition = onCollisionEnterGameObject.GetComponent<NightborneHitBoxScript>().GetParent.transform.position.x;
+
+            directionChoice = colliderXPosition > transform.position.x;
+
+            //Inverting the direction in case of nightborne; the directions reverse.
+            if (onCollisionEnterGameObject.GetComponent<NightborneScript>() != null)
+                directionChoice = !directionChoice;
 
             //Handles stagger movement and direction
-            if (colliderXPosition > transform.position.x) 
+            if (directionChoice) 
             {
                 staggerMovement.x = -staggerMovementSpeed;
 
