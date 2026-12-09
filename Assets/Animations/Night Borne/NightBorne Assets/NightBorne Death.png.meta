@@ -1,0 +1,780 @@
+fileFormatVersion: 2
+guid: 959ff03d72be41f4d90089caed68c3e4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3845708671878234217
+    second: NightBorne Death_0
+  - first:
+      213: -7729707416283550834
+    second: NightBorne Death_1
+  - first:
+      213: -8592062969307651783
+    second: NightBorne Death_2
+  - first:
+      213: 706812737484200247
+    second: NightBorne Death_3
+  - first:
+      213: 3164156209598746009
+    second: NightBorne Death_4
+  - first:
+      213: 98785155389034243
+    second: NightBorne Death_5
+  - first:
+      213: 4429971251701520987
+    second: NightBorne Death_6
+  - first:
+      213: -855174763383446609
+    second: NightBorne Death_7
+  - first:
+      213: 1177476446443020892
+    second: NightBorne Death_8
+  - first:
+      213: 1771151716287883474
+    second: NightBorne Death_9
+  - first:
+      213: 6244812207706135240
+    second: NightBorne Death_10
+  - first:
+      213: 5206943959514749604
+    second: NightBorne Death_11
+  - first:
+      213: 275658419862222368
+    second: NightBorne Death_12
+  - first:
+      213: 2217987693713996757
+    second: NightBorne Death_13
+  - first:
+      213: -3825084896386267451
+    second: NightBorne Death_14
+  - first:
+      213: 5535003141791416874
+    second: NightBorne Death_15
+  - first:
+      213: -713257660067716315
+    second: NightBorne Death_16
+  - first:
+      213: -3642956090635294053
+    second: NightBorne Death_17
+  - first:
+      213: -4821994118286986111
+    second: NightBorne Death_18
+  - first:
+      213: -7074649793260559434
+    second: NightBorne Death_19
+  - first:
+      213: 7661472134973854313
+    second: NightBorne Death_20
+  - first:
+      213: -7603842839944846056
+    second: NightBorne Death_21
+  - first:
+      213: -2474436150903139370
+    second: NightBorne Death_22
+  - first:
+      213: -8336313452178430537
+    second: NightBorne Death_23
+  - first:
+      213: 2576713006128861376
+    second: NightBorne Death_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: NightBorne Death_0
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 1
+        width: 68
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79ffe0f965c41aac0800000000000000
+      internalID: -3845708671878234217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightBorne Death_1
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 1
+        width: 73
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8b67b20f009ab490800000000000000
+      internalID: -7729707416283550834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightBorne Death_2
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 2
+        width: 73
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93121aa804cd2c880800000000000000
+      internalID: -8592062969307651783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightBorne Death_3
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 51
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 739977c907a1fc900800000000000000
+      internalID: 706812737484200247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightBorne Death_4
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 6
+        width: 68
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99dcaf6ee4759eb20800000000000000
+      internalID: 3164156209598746009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightBorne Death_5
+      rect:
+        serializedVersion: 2
+        x: 1250
+        y: 52
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30f8b005394fe5100800000000000000
+      internalID: 98785155389034243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightBorne Death_6
+      rect:
+        serializedVersion: 2
+        x: 1293
+        y: 8
+        width: 47
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5a9cd6e16b6a7d30800000000000000
+      internalID: 4429971251701520987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightBorne Death_7
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 15
+        width: 30
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa3a6a7651fc124f0800000000000000
+      internalID: -855174763383446609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightBorne Death_8
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 15
+        width: 30
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5220a9e69c375010800000000000000
+      internalID: 1177476446443020892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightBorne Death_9
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 15
+        width: 31
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d8a9ac1a15649810800000000000000
+      internalID: 1771151716287883474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightBorne Death_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 15
+        width: 35
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cad851dd970aa650800000000000000
+      internalID: 6244812207706135240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightBorne Death_11
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 15
+        width: 35
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4aa1e3091f7c24840800000000000000
+      internalID: 5206943959514749604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightBorne Death_12
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 15
+        width: 35
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 026bb335fd553d300800000000000000
+      internalID: 275658419862222368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightBorne Death_13
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 15
+        width: 35
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dbb2085e00e7ce10800000000000000
+      internalID: 2217987693713996757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightBorne Death_14
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 15
+        width: 35
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c64f2b8d819aeac0800000000000000
+      internalID: -3825084896386267451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightBorne Death_15
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 15
+        width: 35
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a220621280840dc40800000000000000
+      internalID: 5535003141791416874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightBorne Death_16
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 9
+        width: 38
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 523665aefeff916f0800000000000000
+      internalID: -713257660067716315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightBorne Death_17
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 9
+        width: 38
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9a665d9cbe917dc0800000000000000
+      internalID: -3642956090635294053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightBorne Death_18
+      rect:
+        serializedVersion: 2
+        x: 899
+        y: 9
+        width: 38
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1843b7eb5e5d41db0800000000000000
+      internalID: -4821994118286986111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightBorne Death_19
+      rect:
+        serializedVersion: 2
+        x: 1374
+        y: 12
+        width: 42
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b3e9620f7bc1dd90800000000000000
+      internalID: -7074649793260559434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightBorne Death_20
+      rect:
+        serializedVersion: 2
+        x: 1461
+        y: 16
+        width: 31
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9629ba58054035a60800000000000000
+      internalID: 7661472134973854313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightBorne Death_21
+      rect:
+        serializedVersion: 2
+        x: 1542
+        y: 17
+        width: 28
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 815a0355939b97690800000000000000
+      internalID: -7603842839944846056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightBorne Death_22
+      rect:
+        serializedVersion: 2
+        x: 1627
+        y: 24
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d3980e4e6909add0800000000000000
+      internalID: -2474436150903139370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightBorne Death_23
+      rect:
+        serializedVersion: 2
+        x: 1704
+        y: 23
+        width: 93
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b5289a35177f4c80800000000000000
+      internalID: -8336313452178430537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NightBorne Death_24
+      rect:
+        serializedVersion: 2
+        x: 1175
+        y: 1
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c0907ab3d252c320800000000000000
+      internalID: 2576713006128861376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      NightBorne Death_0: -3845708671878234217
+      NightBorne Death_1: -7729707416283550834
+      NightBorne Death_10: 6244812207706135240
+      NightBorne Death_11: 5206943959514749604
+      NightBorne Death_12: 275658419862222368
+      NightBorne Death_13: 2217987693713996757
+      NightBorne Death_14: -3825084896386267451
+      NightBorne Death_15: 5535003141791416874
+      NightBorne Death_16: -713257660067716315
+      NightBorne Death_17: -3642956090635294053
+      NightBorne Death_18: -4821994118286986111
+      NightBorne Death_19: -7074649793260559434
+      NightBorne Death_2: -8592062969307651783
+      NightBorne Death_20: 7661472134973854313
+      NightBorne Death_21: -7603842839944846056
+      NightBorne Death_22: -2474436150903139370
+      NightBorne Death_23: -8336313452178430537
+      NightBorne Death_24: 2576713006128861376
+      NightBorne Death_3: 706812737484200247
+      NightBorne Death_4: 3164156209598746009
+      NightBorne Death_5: 98785155389034243
+      NightBorne Death_6: 4429971251701520987
+      NightBorne Death_7: -855174763383446609
+      NightBorne Death_8: 1177476446443020892
+      NightBorne Death_9: 1771151716287883474
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
