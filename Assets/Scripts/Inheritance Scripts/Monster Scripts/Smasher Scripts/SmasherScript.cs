@@ -190,7 +190,7 @@ public class SmasherScript : MonsterScript
                                 private GameObject collisionObject;
                                 private bool tookHit = false;
                                 private bool tookHitAnimationTrigger = false;
-                                private const float hitSpeed = 3f;
+                                private float hitSpeed = 3f;
     private void OnTriggerEnter2D(Collider2D other)
     {
         collisionObject = other.gameObject;
@@ -207,6 +207,8 @@ public class SmasherScript : MonsterScript
 
             if (player.transform.position.x >= transform.position.x)
             {
+                if (dead) 
+                    hitSpeed = 0;
                 smasherRB.linearVelocityX = -hitSpeed;
                 objectSR.flipX = true;
             }
@@ -242,7 +244,6 @@ public class SmasherScript : MonsterScript
     //--------------------------------------------------| HEALTH FUNCTIONS
                                 
                                 private bool dead = false;
-                                private const float deathSpeed = 2f;
     public override void LoseHealth(float healthLost)
     {
         health -= healthLost;

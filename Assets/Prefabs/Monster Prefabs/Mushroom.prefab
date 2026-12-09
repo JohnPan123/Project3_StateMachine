@@ -108,7 +108,7 @@ GameObject:
   - component: {fileID: 5731847335850787184}
   m_Layer: 10
   m_Name: Mushroom
-  m_TagString: Untagged
+  m_TagString: Mushroom
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -201,8 +201,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a3ed320eeba9b349a9eefd66ef54702, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MushroomScript
-  objectAR: {fileID: 0}
-  objectSR: {fileID: -8531080555794777208}
   health: 0
   playerLayer:
     serializedVersion: 2
@@ -246,8 +244,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.16}
-  m_Size: {x: 0.34999996, y: 0.37}
+  m_Offset: {x: 0, y: -0.14999998}
+  m_Size: {x: 0.34999996, y: 0.34999996}
   m_Direction: 0
 --- !u!50 &-7513322926557140863
 Rigidbody2D:

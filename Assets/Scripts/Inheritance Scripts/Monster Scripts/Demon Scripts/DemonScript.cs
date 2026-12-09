@@ -110,8 +110,8 @@ public class DemonScript : MonsterScript
     //--------------------------------------------------| ATTACKING FUNCTIONS
 
 
-                                private const float verticalViewRange = 1.2f;
-                                private const float verticalViewIncr = verticalViewRange / 3f;
+                                private const float verticalViewRange = 1.8f;
+                                private const float verticalViewIncr = verticalViewRange / 5f;
                                 private const float horizontalViewRange = 3f;
                                 private Vector2 rayDirection = new Vector2(0 , 0);
                                 private bool attacking = false;
