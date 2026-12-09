@@ -197,10 +197,7 @@ public class SmasherScript : MonsterScript
         collisionObject = other.gameObject;
 
         if (collisionObject.layer == LayerMask.NameToLayer("Default"))
-        {
             playerScript.LoseHealth(5f);
-            Debug.Log(true);
-        }
 
         else if (collisionObject.layer == LayerMask.NameToLayer("PlayerAttackHitBox"))
         {
@@ -210,7 +207,7 @@ public class SmasherScript : MonsterScript
             timeTrackerForAfterAttackWait = timeTrackerForAfterTookHitWait = 0f;
         }
 
-        else if (collisionObject.layer == LayerMask.NameToLayer("Ground") || collisionObject.layer == LayerMask.NameToLayer("Platform"))
+        else if (doAttack && (collisionObject.layer == LayerMask.NameToLayer("Ground") || collisionObject.layer == LayerMask.NameToLayer("Platform")))
         {
             smasherRB.linearVelocityY = 0f;
             FinishedDoingAttack();
@@ -222,7 +219,6 @@ public class SmasherScript : MonsterScript
         doAttack = attacking = false;
         pauseAfterAttack = true;
         attackCollider.excludeLayers = playerLayer;
-
     }
 
     private void FinishedTakingHit()
