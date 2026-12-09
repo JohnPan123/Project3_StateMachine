@@ -18,7 +18,10 @@ public class StageEntityScript : GenericScript
     //--------------------------------------------------| HEALTH FUNCTIONS
     public virtual void LoseHealth(float healthLost) { }
 
-    protected virtual void Death() { }
+    protected virtual void Death() 
+    {
+        Destroy(gameObject);
+    }
     //--------------------------------------------------| HEALTH FUNCTIONS
 
     //--------------------------------------------------| STATE SETTING FUNCTIONS

@@ -280,11 +280,6 @@ public class MushroomScript : MonsterScript
             attackMove = false;
         }
     }
-
-    protected override void Death()
-    {
-        Destroy(gameObject);
-    }
     //--------------------------------------------------| HEALTH FUNCTIONS
     //--------------------------------------------------| STATE SETTING FUNCTIONS
     protected override void SetState()

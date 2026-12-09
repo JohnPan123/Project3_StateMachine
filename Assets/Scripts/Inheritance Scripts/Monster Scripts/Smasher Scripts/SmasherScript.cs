@@ -255,10 +255,6 @@ public class SmasherScript : MonsterScript
             attacking = false;
         }
     }
-    protected override void Death()
-    {
-        Destroy(gameObject);
-    }
     //--------------------------------------------------| HEALTH FUNCTIONS
 
     //--------------------------------------------------| STATE SETTING FUNCTIONS

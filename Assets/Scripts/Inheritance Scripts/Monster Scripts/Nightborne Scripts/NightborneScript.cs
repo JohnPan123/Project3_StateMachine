@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class NightborneScript : MonsterScript
 {
+    [SerializeField] private GameObject tempTeleportBlock;
     private Rigidbody2D nightborneRB;
     private NightborneStates nightborneState;
 
@@ -22,11 +23,17 @@ public class NightborneScript : MonsterScript
     }
     private void FixedUpdate()
     {
-        NightborneMove();
+        if (!doAttack)
+            NightborneMove();
     }
     void Update()
     {
-        MonsterDetectAttack();
+        if (!attackMove)
+            MonsterDetectAttack();
+
+        DirectionSetting();
+        SetState();
+        StateEffects();
     }
     //--------------------------------------------------| MOVEMENT FUNCTIONS
     private void NightborneMove()
@@ -70,13 +77,28 @@ public class NightborneScript : MonsterScript
                 break;
         }
     }
+                                
+                                private const float horizontalOffset = 1.3f;
+                                private float timeToTeleport = 2f;
+                                private float timeTrackerForTeleport = 0f;
+                                private bool doAttack = false;
+                                private bool attackAnimationTrigger = false;
+
     protected override void MonsterAttackMove()
     {
+        timeTrackerForTeleport += Time.deltaTime;
 
+        if (timeTrackerForTeleport >= timeToTeleport)
+        {
+            transform.position = player.transform.position + (Vector3.right * horizontalOffset);
+
+            doAttack = attackAnimationTrigger = true;
+            timeTrackerForTeleport = 0f;
+        }
     }
     //--------------------------------------------------| MOVEMENT FUNCTIONS
     //--------------------------------------------------| ATTACKING FUNCTIONS
-                                private const float verticalViewRange = 0.3f;
+    private const float verticalViewRange = 0.3f;
                                 private const float horizontalViewRange = 3f;
                                 private Vector3 heightOffset = new Vector3(0, 0.3f, 0);
                                 private Vector2 rayDirection = new Vector2(0, 0);
@@ -92,6 +114,8 @@ public class NightborneScript : MonsterScript
 
             if (Physics2D.Raycast(transform.position - heightOffset, rayDirection, rayDirection.magnitude, playerLayer))
             {
+                transform.position = tempTeleportBlock.transform.position + (Vector3.up * 2f);
+                nightborneRB.linearVelocityX = 0f;
                 attackMove = true;
                 break;
             }
@@ -104,17 +128,14 @@ public class NightborneScript : MonsterScript
     { 
     
     }
-
-    protected override void Death() 
-    { 
-    
-    }
     //--------------------------------------------------| HEALTH FUNCTIONS
 
     //--------------------------------------------------| STATE SETTING FUNCTIONS
     protected override void SetState() 
     {
-        if (Mathf.Abs(nightborneRB.linearVelocityX) > 0)
+        if (doAttack)
+            nightborneState = NightborneStates.Attack;
+        else if (Mathf.Abs(nightborneRB.linearVelocityX) > 0)
             nightborneState = NightborneStates.Run;
         else
             nightborneState = NightborneStates.Idle;
@@ -122,10 +143,26 @@ public class NightborneScript : MonsterScript
 
     protected override void StateEffects()
     {
-        if (nightborneState == NightborneStates.Run)
-            ;
+        if (nightborneState == NightborneStates.Attack)
+        {
+            if (attackAnimationTrigger)
+            {
+                objectAR.SetTrigger("Attack");
+                attackAnimationTrigger = false;
+            }
+        }
+        else if (nightborneState == NightborneStates.Run)
+            objectAR.SetTrigger("Run");
         else if (nightborneState == NightborneStates.Idle)
-            ;
+            objectAR.SetTrigger("Idle");
     }
     //--------------------------------------------------| STATE SETTING FUNCTIONS
+    private void DirectionSetting()
+    {
+        if (Mathf.Abs(nightborneRB.linearVelocityX) <= 0.01f)
+            objectSR.flipX = objectSR.flipX;
+
+        else
+            objectSR.flipX = (nightborneRB.linearVelocityX < 0 ? true : false);
+    }
 }
