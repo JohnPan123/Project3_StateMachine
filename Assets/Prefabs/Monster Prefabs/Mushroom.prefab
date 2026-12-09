@@ -201,7 +201,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a3ed320eeba9b349a9eefd66ef54702, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MushroomScript
-  health: 0
+  health: 3
   playerLayer:
     serializedVersion: 2
     m_Bits: 1

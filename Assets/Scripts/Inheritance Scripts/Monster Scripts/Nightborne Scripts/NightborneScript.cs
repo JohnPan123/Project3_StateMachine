@@ -128,9 +128,13 @@ public class NightborneScript : MonsterScript
     private void FinishedAttackOrTakingHit()
     {
         transform.position = tempTeleportBlock.transform.position + (Vector3.up * 2f);
-        nightborneRB.linearVelocityX = 0f;
-        doAttack = attackAnimationTrigger = tookHit = false;
         timeToTeleport = 7f * Random.Range(0.1f , 1f);
+
+        nightborneRB.linearVelocityX = 0f;
+        nightborneRB.gravityScale = 0f;
+        
+        attackMove = true;
+        doAttack = attackAnimationTrigger = tookHit = false;
     }
     //--------------------------------------------------| ATTACKING FUNCTIONS
     //--------------------------------------------------| HEALTH FUNCTIONS
