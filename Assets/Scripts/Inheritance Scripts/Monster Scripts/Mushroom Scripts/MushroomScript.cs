@@ -85,28 +85,22 @@ public class MushroomScript : MonsterScript
             case 0: //Idle
                 moveVector.x = 0f;
                 moveVector.y = mushroomRB.linearVelocityY;
-
-                mushroomRB.linearVelocity = Vector2.zero;
                 break;
             case 1: //Move left
                 moveVector.x = -monsterSpeed;
                 moveVector.y = mushroomRB.linearVelocityY;
-
-                mushroomRB.linearVelocity = moveVector;
                 break;
             case 2: //Idle
                 moveVector.x = 0f;
                 moveVector.y = mushroomRB.linearVelocityY;
-
-                mushroomRB.linearVelocity = Vector2.zero;
                 break;
             case 3: //Move right
                 moveVector.x = monsterSpeed;
                 moveVector.y = mushroomRB.linearVelocityY;
-
-                mushroomRB.linearVelocity = moveVector;
                 break;
         }
+        
+        mushroomRB.linearVelocity = moveVector;
     }
 
 
