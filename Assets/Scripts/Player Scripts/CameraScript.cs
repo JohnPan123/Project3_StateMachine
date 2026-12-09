@@ -10,7 +10,7 @@ public class CameraScript : GenericScript
                                     private const float leftBoundCameraMeasure = -7.87f;
                                     private const float rightBoundCameraMeasure = 54f;
                                     private const float bottomBoundCameraMeasure = playerYCameraOffset +  0.15f;
-                                    private const float topBoundCameraMeasure = 4.3f;
+                                    private const float topBoundCameraMeasure = 5.3f;
 
                                     private float playerXPosition;
                                     private float playerYPosition;
